@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Schemaöversikt V.51</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary-bg: #334155;
+        }
+
+        body {
+            font-family: 'Lexend', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f4f6f8;
+            color: #1e293b;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Sensory Calm Mode */
+        body.sensory-calm {
+            background-color: #eaeaea !important;
+            color: #2b2b2b !important;
+        }
+        body.sensory-calm .bg-rose-50, 
+        body.sensory-calm .bg-amber-50, 
+        body.sensory-calm .bg-sky-50, 
+        body.sensory-calm .bg-emerald-50,
+        body.sensory-calm .bg-purple-50,
+        body.sensory-calm .bg-slate-50 {
+            background-color: #f0f0f0 !important;
+            border-color: #d1d5db !important;
+        }
+        body.sensory-calm .bg-rose-600, 
+        body.sensory-calm .bg-amber-600, 
+        body.sensory-calm .bg-sky-600,
+        body.sensory-calm .bg-purple-600 {
+            background-color: #4b5563 !important;
+        }
+
+        .theme-bg {
+            background-color: #334155 !important;
+        }
+
+        /* Task completed decoration */
+        .task-completed .task-text {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        /* Weekly card view */
+        .week-card {
+            overflow: hidden;
+        }
+
+        .week-card-header {
+            background: #334155;
+            color: white;
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .week-card-header h2 {
+            color: white;
+            font-size: 1.2rem;
+            line-height: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .week-card-body {
+            padding: 1.5rem;
+        }
+
+        .weekly-subject-card {
+            min-width: 0;
+            background: #f8fafc;
+            border: 1px solid #dbe3ec;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            height: 100%;
+        }
+
+        .weekly-subject-title {
+            font-size: 0.82rem;
+            line-height: 1.2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+        }
+
+        .weekly-subject-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .weekly-event {
+            border: 1px solid #dbe3ec;
+            border-radius: 0.55rem;
+            background: #f8fafc;
+            padding: 0.55rem 0.65rem;
+            min-width: 0;
+        }
+
+        .weekly-event.lesson {
+            background: #f0f9ff;
+            border-color: #bae6fd;
+        }
+
+        .weekly-event.exam {
+            background: #fff1f2;
+            border-color: #fecdd3;
+        }
+
+        .weekly-event.assignment {
+            background: #fffbeb;
+            border-color: #fde68a;
+        }
+
+        .weekly-event.homework {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+        }
+
+        .weekly-event.holiday {
+            background: #faf5ff;
+            border-color: #e9d5ff;
+        }
+
+        .weekly-event.cancelled {
+            background: #f8fafc;
+            border-color: #e2e8f0;
+        }
+
+        .weekly-event.fieldtrip {
+            background: #fdf4ff;
+            border-color: #f0abfc;
+        }
+
+        .weekly-event.fieldtrip .weekly-event-label {
+            color: #a21caf;
+        }
+
+        .weekly-event-label {
+            display: block;
+            font-size: 0.62rem;
+            line-height: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+            margin-bottom: 0.15rem;
+        }
+
+        .weekly-event.exam .weekly-event-label { color: #e11d48; }
+        .weekly-event.assignment .weekly-event-label { color: #d97706; }
+        .weekly-event.homework .weekly-event-label { color: #059669; }
+        .weekly-event.holiday .weekly-event-label { color: #9333ea; }
+        .weekly-event.lesson .weekly-event-label { color: #0284c7; }
+
+        .weekly-event-title {
+            color: #0f172a;
+            font-size: 0.82rem;
+            line-height: 1.15rem;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .weekly-event-subtitle {
+            color: #64748b;
+            font-size: 0.68rem;
+            line-height: 1rem;
+            margin-top: 0.12rem;
+            overflow-wrap: anywhere;
+        }
+
+        .weekly-event-task {
+            margin-top: 0.45rem;
+            padding-top: 0.45rem;
+            border-top: 1px solid rgba(148,163,184,0.25);
+        }
+
+        .weekly-event-task label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.45rem;
+            cursor: pointer;
+        }
+
+        .weekly-event-task .task-text {
+            font-size: 0.68rem;
+            line-height: 1rem;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        @media (max-width: 640px) {
+            .week-card-body { padding: 1rem; }
+        }
+
+        /* Print styling */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; color: black !important; padding: 0 !important; }
+            .print-card { break-inside: avoid; border: 1px solid #ccc !important; box-shadow: none !important; }
+        }
+
+        /* Enhetlig grundlayout för alla händelsekort i tabellen */
+        #view-matrix td:not(:first-child) > div {
+            box-sizing: border-box;
+            padding: 0.75rem !important;
+            border-radius: 0.75rem !important;
+            margin: 0 0 0.5rem 0 !important;
+        }
+
+        /* Samma utformning för inre kort, exempelvis studiedagar */
+        #view-matrix td:not(:first-child) > div > div[class*="rounded-"] {
+            box-sizing: border-box;
+            padding: 0.75rem !important;
+            border-radius: 0.75rem !important;
+        }
+
+        /* Inget extra mellanrum efter det sista kortet */
+        #view-matrix td:not(:first-child) > div:last-child {
+            margin-bottom: 0 !important;
+        }
+
+        /* Jämnt avstånd mellan text och rubrik */
+        #view-matrix td:not(:first-child) > div > span:first-child {
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 max-w-7xl mx-auto pb-16">
+<header class="mb-6 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h1 id="week-heading" class="text-2xl md:text-3xl font-bold text-slate-800 flex items-center gap-3">
+<i class="fa-solid fa-calendar-days text-slate-700"></i>
+                    Vecka 51
+                </h1>
+<p id="class-heading" class="mt-1 text-xs font-bold uppercase tracking-wider text-indigo-700">SPVSAB25</p>
+<p class="text-slate-600 mt-1 text-sm md:text-base">
+                    Tydlig schemaöversikt med lektioner, läxor, lov, inlämningar och prov.
+                </p>
+</div>
+<!-- Visningskontroller -->
+<div class="flex flex-wrap gap-2 no-print items-center">
+<a class="px-4 py-2 text-sm font-semibold rounded-lg border bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition shadow-sm" href="index.html">Byt klass</a>
+<button class="px-4 py-2 text-sm font-semibold rounded-lg border theme-bg text-white border-slate-700 transition shadow-sm hover:opacity-90" id="btn-cards" onclick="switchView('cards')">
+<i class="fa-solid fa-layer-group mr-1.5"></i>
+Veckokort
+</button>
+<button class="px-4 py-2 text-sm font-semibold rounded-lg border bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition shadow-sm" id="btn-table" onclick="switchView('matrix')">
+<i class="fa-solid fa-table mr-1.5"></i>
+Tabell
+</button>
+</div>
+</div>
+<!-- Framstegsmätare -->
+<div class="mt-5 p-4 bg-slate-50 rounded-lg border border-slate-200">
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+<i class="fa-solid fa-bars-progress text-indigo-600"></i> Klarade inlämningar, läxor och prov
+                </span>
+<span class="text-xs font-bold text-slate-700" id="progress-text">0 av 0 klart (0%)</span>
+</div>
+<div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+<div class="bg-emerald-500 h-2.5 rounded-full transition-all duration-300" id="progress-bar" style="width: 0%"></div>
+</div>
+</div>
+<!-- Teckenförklaring -->
+<div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3 text-xs md:text-sm font-medium">
+<span class="text-slate-500 font-bold uppercase tracking-wider text-xs">Förklaring:</span>
+<span class="px-2.5 py-1 rounded bg-rose-100 text-rose-800 border border-rose-200 flex items-center gap-1.5">
+<i class="fa-solid fa-triangle-exclamation text-rose-600"></i> Prov / Examination
+            </span>
+<span class="px-2.5 py-1 rounded bg-amber-100 text-amber-800 border border-amber-200 flex items-center gap-1.5">
+<i class="fa-solid fa-file-arrow-up text-amber-600"></i> Inlämningsuppgift
+            </span>
+<span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center gap-1.5">
+<i class="fa-solid fa-pen-to-square text-emerald-600"></i> Läxa
+            </span>
+<span class="px-2.5 py-1 rounded bg-sky-100 text-sky-800 border border-sky-200 flex items-center gap-1.5">
+<i class="fa-solid fa-book-open text-sky-600"></i> Lektion / Moment
+            </span>
+</div>
+<!-- Filtrering per Ämne -->
+<div class="mt-5 pt-4 border-t border-slate-200 no-print">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+<span class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+<i class="fa-solid fa-filter text-slate-600"></i> Mina Ämnen (klicka för att visa eller dölja):
+<span class="ml-1 bg-slate-600 text-white text-[11px] px-2 py-0.5 rounded-full font-bold" id="subject-count-badge">0/0</span> </span>
+<div class="flex items-center gap-2">
+<button class="text-xs font-semibold text-slate-600 hover:text-slate-800 hover:underline cursor-pointer" onclick="selectAllSubjects(true)">
+    Välj alla
+</button>
+<span class="text-slate-300">|</span>
+<button class="text-xs font-semibold text-slate-500 hover:text-slate-700 hover:underline cursor-pointer" onclick="selectAllSubjects(false)">
+                        Avmarkera alla
+                    </button>
+</div>
+</div>
+<div class="flex flex-wrap gap-2" id="subject-chips-container">
+<!-- Dynamiskt renderade ämnesknappar -->
+</div>
+</div>
+</header>
+<section class="mb-5 bg-white p-5 rounded-xl shadow-sm border border-slate-200 no-print" aria-labelledby="add-event-heading">
+    <h2 id="add-event-heading" class="text-lg font-bold text-slate-800 flex items-center gap-2">
+        <i class="fa-solid fa-circle-plus text-indigo-600"></i> Lägg till aktivitet
+    </h2>
+    <p class="text-sm text-slate-600 mt-1 mb-4">Poster synkas för hela klassen. Logga in med ett lärarkonto för att lägga till eller ta bort.</p>
+    <div class="rounded-xl bg-slate-50 p-4 mb-4">
+        <details id="teacher-login-panel">
+            <summary id="teacher-login-summary" class="cursor-pointer text-sm font-semibold text-slate-700">Lärarinloggning</summary>
+            <div class="pt-3">
+                <div id="teacher-login-fields" class="flex flex-wrap items-end gap-3">
+                    <div class="min-w-[180px] flex-1">
+                        <label for="teacher-email-input" class="block text-xs font-semibold text-slate-700 mb-1">Lärar-e-post</label>
+                        <input id="teacher-email-input" type="email" autocomplete="username"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                    </div>
+                    <div class="min-w-[180px] flex-1">
+                        <label for="teacher-password-input" class="block text-xs font-semibold text-slate-700 mb-1">Lösenord</label>
+                        <input id="teacher-password-input" type="password" autocomplete="current-password"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                    </div>
+                    <button type="button" onclick="teacherLogin()" class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-sm font-semibold">Logga in</button>
+                </div>
+                <div id="teacher-session-controls" class="hidden items-center justify-between gap-3">
+                    <span id="teacher-session-status" class="text-sm font-semibold text-slate-700"></span>
+                    <button type="button" onclick="teacherLogout()" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">Logga ut</button>
+                </div>
+            </div>
+        </details>
+    </div>
+    <p id="teacher-auth-status" class="hidden mb-4 text-sm" role="status" aria-live="polite"></p>
+    <div id="week-management" class="hidden mb-4 p-4 rounded-lg bg-slate-50 border border-slate-200">
+        <h3 class="text-sm font-bold text-slate-800 mb-3">Veckor i schemat</h3>
+        <form id="add-week-form" class="flex flex-wrap items-end gap-2 mb-3">
+            <div>
+                <label for="new-week-number" class="block text-xs font-semibold text-slate-700 mb-1">Veckonummer</label>
+                <input id="new-week-number" type="number" min="1" max="53" required
+                    class="w-32 px-3 py-2 rounded-lg border border-slate-300 text-sm"/>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-sm font-semibold">
+                <i class="fa-solid fa-plus mr-1"></i> Lägg till vecka
+            </button>
+        </form>
+        <div id="week-list" class="flex flex-wrap gap-2" aria-label="Veckor i schemat"></div>
+        <p class="mt-2 text-[11px] text-slate-500">Borttagning tar bort veckan och dess aktiviteter för hela klassen.</p>
+        <div class="mt-4 border-t border-slate-200 pt-4">
+            <h4 class="text-sm font-bold text-slate-800 mb-2">Ämnen</h4>
+            <form id="add-subject-form" class="flex flex-wrap items-end gap-2 mb-3">
+                <div class="min-w-[180px] flex-1">
+                    <label for="new-subject-name" class="block text-xs font-semibold text-slate-700 mb-1">Nytt ämne</label>
+                    <input id="new-subject-name" maxlength="80" required
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                        placeholder="Skriv ämnets namn"/>
+                </div>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-sm font-semibold">
+                    <i class="fa-solid fa-plus mr-1"></i> Lägg till ämne
+                </button>
+            </form>
+            <div id="subject-list" class="flex flex-wrap gap-2" aria-label="Ämnen i schemat"></div>
+        </div>
+    </div>
+    <form id="add-event-form" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+        <div>
+            <label id="event-week-label" for="event-week" class="block text-xs font-semibold text-slate-700 mb-1">Vecka</label>
+            <select id="event-week" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></select>
+        </div>
+        <div id="event-week-end-container" class="hidden">
+            <label for="event-week-end" class="block text-xs font-semibold text-slate-700 mb-1">Till vecka</label>
+            <select id="event-week-end" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></select>
+        </div>
+        <div class="lg:col-span-2">
+            <label for="event-subject" class="block text-xs font-semibold text-slate-700 mb-1">Ämne</label>
+            <input id="event-subject" list="event-subject-options" maxlength="80" required
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                placeholder="Välj eller skriv ett ämne"/>
+            <datalist id="event-subject-options"></datalist>
+        </div>
+        <div>
+            <label for="event-type" class="block text-xs font-semibold text-slate-700 mb-1">Typ</label>
+            <select id="event-type" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                <option value="assignment">Inlämning</option>
+                <option value="exam">Prov</option>
+                <option value="lesson">Lektion</option>
+                <option value="homework">Läxa</option>
+                <option value="holiday">Lov</option>
+            </select>
+        </div>
+        <div>
+            <label for="event-date" class="block text-xs font-semibold text-slate-700 mb-1">När?</label>
+            <input id="event-date" maxlength="60"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                placeholder="t.ex. torsdag"/>
+        </div>
+        <div class="lg:col-span-2">
+            <label for="event-title" class="block text-xs font-semibold text-slate-700 mb-1">Rubrik</label>
+            <input id="event-title" maxlength="160" required
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                placeholder="Vad ska göras?"/>
+        </div>
+        <div class="sm:col-span-2 lg:col-span-5">
+            <label for="event-description" class="block text-xs font-semibold text-slate-700 mb-1">Beskrivning (valfri)</label>
+            <input id="event-description" maxlength="300"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                placeholder="Sidor, instruktioner eller annan information"/>
+        </div>
+        <div class="flex items-end">
+            <button type="submit" class="w-full px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm">
+                <i class="fa-solid fa-plus mr-1"></i> Lägg till
+            </button>
+        </div>
+    </form>
+    <p id="event-form-status" class="hidden mt-3 text-sm" role="status" aria-live="polite"></p>
+    <dialog id="delete-week-dialog" class="w-full max-w-md rounded-xl p-0 shadow-xl backdrop:bg-slate-900/50">
+        <form id="delete-week-form" class="p-5">
+            <h3 class="text-lg font-bold text-slate-800">Bekräfta borttagning av vecka</h3>
+            <p id="delete-week-description" class="mt-2 text-sm text-slate-600"></p>
+            <label for="delete-week-password" class="block mt-4 text-xs font-semibold text-slate-700 mb-1">Lärarlösenord</label>
+            <input id="delete-week-password" type="password" autocomplete="current-password" required
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"/>
+            <p id="week-delete-status" class="hidden mt-3 text-sm" role="status" aria-live="polite"></p>
+            <div class="mt-5 flex justify-end gap-2">
+                <button type="button" onclick="cancelWeekDeletion()" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold">Avbryt</button>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-sm font-semibold">Verifiera och ta bort</button>
+            </div>
+        </form>
+    </dialog>
+</section>
+<main class="space-y-5" id="cards-view">
+<!-- Kortvyn byggs automatiskt från samma innehåll som tabellen. -->
+</main>
+<!-- VY: MATRISTABELL -->
+<div class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-x-auto" id="view-matrix">
+<table class="w-full border-collapse text-left min-w-[500px]">
+<thead>
+<tr class="border-b border-slate-200 bg-slate-50/50 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+<th class="p-4 w-40">Ämne</th>
+<th class="p-4">Vecka 51</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-xs">
+
+<!-- Engelska nivå 1 -->
+<tr>
+<td class="p-4 font-bold text-slate-800 align-top">Engelska nivå 1</td>
+<td class="p-3 align-top space-y-2">
+<div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+<span class="text-[10px] font-bold uppercase text-slate-400 tracking-wider block">Tisdag</span>
+<div class="font-bold text-slate-800">Where the Crawdads Sing</div>
+<div class="text-[11px] text-slate-700">Reading: ch. 22–25, p. 149–175</div>
+<div class="text-[11px] text-slate-700">Written assignment ch. 22–28</div>
+<div class="text-[11px] text-slate-700">Lecture: <em>Oliver Twist</em> &amp; Charles Dickens</div>
+</div>
+</td>
+</tr>
+
+<!-- Historia nivå 1a1 -->
+<tr>
+<td class="p-4 font-bold text-slate-800 align-top">Historia nivå 1a1</td>
+<td class="p-3 align-top"></td>
+</tr>
+
+<!-- Informationsteknik nivå 1 -->
+<tr>
+<td class="p-4 font-bold text-slate-800 align-top">Informationsteknik nivå 1</td>
+<td class="p-3 align-top"></td>
+</tr>
+
+<!-- Matematik nivå 1c -->
+<tr>
+<td class="p-4 font-bold text-slate-800 align-top">Matematik nivå 1c</td>
+<td class="p-3 align-top"></td>
+</tr>
+
+<!-- Programmering nivå 1 -->
+<tr>
+<td class="p-4 font-bold text-slate-800 align-top">Programmering nivå 1</td>
+<td class="p-3 align-top"></td>
+</tr>
+
+<!-- Samhällskunskap nivå 1b -->
+<tr>
+<td class="p-4 font-bold text-slate-800 align-top">Samhällskunskap nivå 1b</td>
+<td class="p-3 align-top space-y-2">
+<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+<div>
+<span class="text-[10px] font-bold uppercase text-amber-600 tracking-wider block">Onsdag – Examination</span>
+<div class="font-bold text-slate-800">Jämförande analys</div>
+<div class="text-[11px] text-slate-700">Bearbeta feedback och lämna in</div>
+</div>
+<label class="flex items-center gap-2 cursor-pointer select-none pt-1 border-t border-amber-200/60">
+<input class="task-checkbox rounded text-emerald-600 focus:ring-emerald-500" data-task-key="samhallskunskap-v51-jamforande-analys" onchange="toggleTask(this)" type="checkbox"/>
+<span class="task-text text-[11px] font-medium text-slate-700">Lämnat in examinationen</span>
+</label>
+</div>
+</td>
+</tr>
+
+<!-- Svenska nivå 1 -->
+<tr>
+<td class="p-4 font-bold text-slate-800 align-top">Svenska nivå 1</td>
+<td class="p-3 align-top space-y-2">
+<div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+<span class="text-[10px] font-bold uppercase text-slate-400 tracking-wider block">Måndag</span>
+<div class="text-[11px] text-slate-700">Skrivuppgift: Skriftlig argumentation</div>
+</div>
+<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+<div>
+<span class="text-[10px] font-bold uppercase text-amber-600 tracking-wider block">Onsdag</span>
+<div class="font-bold text-slate-800">Inlämning: Skriftlig argumentation</div>
+</div>
+<label class="flex items-center gap-2 cursor-pointer select-none pt-1 border-t border-amber-200/60">
+<input class="task-checkbox rounded text-emerald-600 focus:ring-emerald-500" onchange="toggleTask(this)" type="checkbox"/>
+<span class="task-text text-[11px] font-medium text-slate-700">Lämnat in uppgiften</span>
+</label>
+</div>
+</td>
+</tr>
+
+<!-- Teknik nivå 1 -->
+<tr>
+<td class="p-4 font-bold text-slate-800 align-top">Teknik nivå 1</td>
+<td class="p-3 align-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- JAVASCRIPT LOGIK -->
+<script>
+        let selectedSubjects = new Set();
+        let allSubjects = new Set();
+        let sharedEvents = [];
+        let sharedWeeks = [];
+        let sharedSubjects = [];
+        let isTeacherAdmin = false;
+        let sharedFetchInProgress = false;
+        let pendingWeekDeletion = null;
+        const AVAILABLE_CLASSES = ['SPVSAB26', 'SPVSAB25', 'SPVSAB24', 'SPVTE26', 'SPVTE25', 'SPVTE24'];
+        const requestedClass = new URLSearchParams(window.location.search).get('class')?.toUpperCase();
+        const activeClass = AVAILABLE_CLASSES.includes(requestedClass) ? requestedClass : 'SPVSAB25';
+        const classTablePrefix = activeClass.toLocaleLowerCase('en');
+        const SUPABASE_URL = 'https://jkuzgybmimawlhozkhko.supabase.co';
+        const SUPABASE_PUBLIC_KEY = 'sb_publishable_GBu2zMiSegJxBDdDOEWOjA_iKMUr6-R';
+        const TEACHER_SESSION_KEY = 'spvsab25_supabase_admin_session';
+
+        function classTable(resource) {
+            return `/rest/v1/${classTablePrefix}_${resource}`;
+        }
+
+        function sharedTaskKey(eventId) {
+            return `${classTablePrefix}_task_${eventId}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            document.getElementById('add-event-form').addEventListener('submit', addSharedEvent);
+            document.getElementById('event-type').addEventListener('change', updateEventTypeFields);
+            document.getElementById('add-week-form').addEventListener('submit', addSharedWeek);
+            document.getElementById('add-subject-form').addEventListener('submit', addSharedSubject);
+            document.getElementById('delete-week-form').addEventListener('submit', confirmWeekDeletion);
+            if (activeClass !== 'SPVSAB25') {
+                document.querySelector('#view-matrix tbody').replaceChildren();
+            }
+            document.getElementById('class-heading').textContent = activeClass;
+            renderWeekColumns();
+            const subjectBody = document.querySelector('#view-matrix tbody');
+            if (subjectBody) {
+                Array.from(subjectBody.rows)
+                    .sort((a, b) => compareSubjects(
+                        a.cells[0]?.textContent.trim() || '',
+                        b.cells[0]?.textContent.trim() || ''
+                    ))
+                    .forEach((row) => subjectBody.appendChild(row));
+            }
+
+            renderWeekHeading();
+            updateEventTypeFields();
+            assignTaskIds();
+            buildCardView();
+            initSubjects();
+            loadTaskStates();
+            bindTaskEvents();
+            updateProgress();
+            switchView('cards');
+            updateTeacherUi();
+            await verifyTeacherAccess();
+            await fetchSharedSchedule();
+            setInterval(fetchSharedSchedule, 30000);
+        });
+
+        function showStatus(id, message, status = 'success') {
+            const element = document.getElementById(id);
+            if (!element) return;
+            element.textContent = message;
+            element.className = `mb-4 text-sm ${status === 'error' ? 'text-rose-700' : 'text-emerald-700'}`;
+            if (id === 'event-form-status') element.classList.add('mt-3');
+        }
+
+        function loadTeacherSession() {
+            try {
+                const session = JSON.parse(localStorage.getItem(TEACHER_SESSION_KEY) || 'null');
+                return session && session.access_token ? session : null;
+            } catch (error) {
+                console.warn('Kunde inte läsa lärarsessionen:', error);
+                return null;
+            }
+        }
+
+        function saveTeacherSession(session) {
+            localStorage.setItem(TEACHER_SESSION_KEY, JSON.stringify(session));
+            updateTeacherUi(session);
+        }
+
+        async function getTeacherSession() {
+            let session = loadTeacherSession();
+            if (!session) throw new Error('Logga in med ett lärarkonto först.');
+            if (session.expires_at > Date.now() + 30000) return session;
+
+            const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+                method: 'POST',
+                headers: {
+                    apikey: SUPABASE_PUBLIC_KEY,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ refresh_token: session.refresh_token })
+            });
+            if (!response.ok) {
+                localStorage.removeItem(TEACHER_SESSION_KEY);
+                isTeacherAdmin = false;
+                updateTeacherUi(null);
+                throw new Error('Lärarsessionen har gått ut. Logga in igen.');
+            }
+
+            const refreshed = await response.json();
+            session = {
+                ...refreshed,
+                expires_at: Date.now() + refreshed.expires_in * 1000,
+                user: refreshed.user || session.user
+            };
+            saveTeacherSession(session);
+            return session;
+        }
+
+        async function supabaseRequest(path, { method = 'GET', body, admin = false, prefer } = {}) {
+            const headers = { apikey: SUPABASE_PUBLIC_KEY };
+            if (body !== undefined) headers['Content-Type'] = 'application/json';
+            if (prefer) headers.Prefer = prefer;
+            if (admin) {
+                const session = await getTeacherSession();
+                headers.Authorization = `Bearer ${session.access_token}`;
+            }
+
+            const response = await fetch(`${SUPABASE_URL}${path}`, {
+                method,
+                headers,
+                body: body === undefined ? undefined : JSON.stringify(body),
+                cache: 'no-store'
+            });
+            if (!response.ok) {
+                const detail = await response.text();
+                throw new Error(`Supabase svarade ${response.status}: ${detail || response.statusText}`);
+            }
+            return response;
+        }
+
+        function updateTeacherUi(session = loadTeacherSession()) {
+            const loginFields = document.getElementById('teacher-login-fields');
+            const loginSummary = document.getElementById('teacher-login-summary');
+            const sessionControls = document.getElementById('teacher-session-controls');
+            const sessionStatus = document.getElementById('teacher-session-status');
+            const form = document.getElementById('add-event-form');
+            const weekManagement = document.getElementById('week-management');
+            if (!loginFields || !loginSummary || !sessionControls || !sessionStatus || !form || !weekManagement) return;
+
+            const isLoggedIn = Boolean(session);
+            loginSummary.textContent = isTeacherAdmin ? 'Lärarläge (inloggad)' : 'Lärarinloggning';
+            loginFields.classList.toggle('hidden', isLoggedIn);
+            sessionControls.classList.toggle('hidden', !isLoggedIn);
+            sessionControls.classList.toggle('flex', isLoggedIn);
+            sessionStatus.textContent = isLoggedIn
+                ? `Inloggad: ${session.user?.email || 'Supabase-användare'}`
+                : '';
+            form.classList.toggle('hidden', !isTeacherAdmin);
+            weekManagement.classList.toggle('hidden', !isTeacherAdmin);
+        }
+
+        async function verifyTeacherAccess() {
+            const session = loadTeacherSession();
+            if (!session) {
+                isTeacherAdmin = false;
+                updateTeacherUi(null);
+                return false;
+            }
+
+            try {
+                const response = await supabaseRequest('/rest/v1/rpc/is_skumtomte_admin', {
+                    method: 'POST',
+                    body: {},
+                    admin: true
+                });
+                isTeacherAdmin = (await response.json()) === true;
+                updateTeacherUi();
+                showStatus(
+                    'teacher-auth-status',
+                    isTeacherAdmin
+                        ? 'Lärarbehörighet verifierad.'
+                        : 'Kontot saknar lärarbehörighet. Kontakta en administratör.',
+                    isTeacherAdmin ? 'success' : 'error'
+                );
+                return isTeacherAdmin;
+            } catch (error) {
+                isTeacherAdmin = false;
+                updateTeacherUi();
+                showStatus('teacher-auth-status', error.message || 'Kunde inte verifiera lärarbehörigheten.', 'error');
+                return false;
+            }
+        }
+
+        async function teacherLogin() {
+            const emailInput = document.getElementById('teacher-email-input');
+            const passwordInput = document.getElementById('teacher-password-input');
+            try {
+                const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+                    method: 'POST',
+                    headers: {
+                        apikey: SUPABASE_PUBLIC_KEY,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: emailInput.value.trim(),
+                        password: passwordInput.value
+                    })
+                });
+                if (!response.ok) {
+                    const detail = await response.text();
+                    throw new Error(`Inloggningen misslyckades (${response.status}): ${detail}`);
+                }
+
+                const session = await response.json();
+                saveTeacherSession({
+                    ...session,
+                    expires_at: Date.now() + session.expires_in * 1000
+                });
+                passwordInput.value = '';
+                if (await verifyTeacherAccess()) await fetchSharedSchedule();
+            } catch (error) {
+                console.warn('Lärarinloggningen misslyckades:', error);
+                showStatus('teacher-auth-status', error.message || 'Kunde inte logga in.', 'error');
+            }
+        }
+
+        function teacherLogout() {
+            localStorage.removeItem(TEACHER_SESSION_KEY);
+            isTeacherAdmin = false;
+            updateTeacherUi(null);
+            renderSharedEvents();
+            showStatus('teacher-auth-status', 'Du har loggat ut.');
+        }
+
+        async function fetchSharedSchedule() {
+            if (sharedFetchInProgress) return false;
+            sharedFetchInProgress = true;
+            try {
+                const [weeksResponse, eventsResponse, subjectsResponse] = await Promise.all([
+                    supabaseRequest(`${classTable('weeks')}?select=week_number,created_at&order=created_at.asc`),
+                    supabaseRequest(`${classTable('events')}?select=id,week_number,week_end_number,subject,event_type,event_date,title,description,created_at&is_active=eq.true&order=created_at.asc`),
+                    supabaseRequest(`${classTable('subjects')}?select=subject,enabled`)
+                ]);
+                const [weeks, events, subjects] = await Promise.all([
+                    weeksResponse.json(),
+                    eventsResponse.json(),
+                    subjectsResponse.json()
+                ]);
+                if (!Array.isArray(weeks) || !Array.isArray(events) || !Array.isArray(subjects)) {
+                    throw new Error('Supabase returnerade ett ogiltigt schemaformat.');
+                }
+                sharedWeeks = weeks;
+                sharedEvents = events;
+                sharedSubjects = subjects;
+                renderSharedEvents();
+                return true;
+            } catch (error) {
+                console.warn('Kunde inte hämta klassens schema från Supabase:', error);
+                showStatus(
+                    'event-form-status',
+                    'Kunde inte hämta klassens schema. Kontrollera Supabase-inställningen och försök igen.',
+                    'error'
+                );
+                return false;
+            } finally {
+                sharedFetchInProgress = false;
+            }
+        }
+
+        async function addSharedWeek(event) {
+            event.preventDefault();
+            const weekNumber = Number(document.getElementById('new-week-number').value);
+            if (!isTeacherAdmin) {
+                showStatus('event-form-status', 'Logga in med ett konto som har lärarbehörighet först.', 'error');
+                return;
+            }
+            if (!Number.isInteger(weekNumber) || weekNumber < 1 || weekNumber > 53) {
+                showStatus('event-form-status', 'Ange ett veckonummer mellan 1 och 53.', 'error');
+                return;
+            }
+            if (sharedWeeks.some((week) => Number(week.week_number) === weekNumber)) {
+                showStatus('event-form-status', `Vecka ${weekNumber} finns redan i schemat.`, 'error');
+                return;
+            }
+
+            try {
+                await supabaseRequest(classTable('weeks'), {
+                    method: 'POST',
+                    body: { week_number: weekNumber },
+                    admin: true,
+                    prefer: 'return=minimal'
+                });
+                document.getElementById('add-week-form').reset();
+                sharedWeeks.push({ week_number: weekNumber, created_at: new Date().toISOString() });
+                renderSharedEvents();
+                showStatus('event-form-status', `Vecka ${weekNumber} har lagts till för klassen.`);
+            } catch (error) {
+                console.warn('Kunde inte lägga till veckan:', error);
+                showStatus('event-form-status', error.message || 'Kunde inte lägga till veckan.', 'error');
+            }
+        }
+
+        async function removeSharedWeek(weekNumber) {
+            if (!isTeacherAdmin) return;
+            const hasEvents = sharedEvents.some((item) => eventOccursInWeek(item, weekNumber));
+            pendingWeekDeletion = weekNumber;
+            document.getElementById('delete-week-description').textContent = hasEvents
+                ? `Vecka ${weekNumber} och alla dess aktiviteter tas bort för hela klassen. Ange ditt lärarlösenord för att bekräfta.`
+                : `Vecka ${weekNumber} tas bort för hela klassen. Ange ditt lärarlösenord för att bekräfta.`;
+            document.getElementById('delete-week-password').value = '';
+            document.getElementById('week-delete-status').classList.add('hidden');
+            document.getElementById('delete-week-dialog').showModal();
+        }
+
+        async function confirmWeekDeletion(event) {
+            event.preventDefault();
+            if (pendingWeekDeletion === null) return;
+            const passwordInput = document.getElementById('delete-week-password');
+            const password = passwordInput.value;
+            passwordInput.value = '';
+            try {
+                await reauthenticateTeacher(password);
+                const weekNumber = pendingWeekDeletion;
+                await supabaseRequest(`${classTable('weeks')}?week_number=eq.${weekNumber}`, {
+                    method: 'DELETE',
+                    admin: true,
+                    prefer: 'return=minimal'
+                });
+                sharedEvents
+                    .filter((item) => eventOccursInWeek(item, weekNumber))
+                    .forEach((item) => localStorage.removeItem(sharedTaskKey(item.id)));
+                sharedWeeks = sharedWeeks.filter((week) => Number(week.week_number) !== weekNumber);
+                sharedEvents = sharedEvents.filter((item) => !eventOccursInWeek(item, weekNumber));
+                renderSharedEvents();
+                pendingWeekDeletion = null;
+                document.getElementById('delete-week-dialog').close();
+                showStatus('event-form-status', `Vecka ${weekNumber} har tagits bort för klassen.`);
+            } catch (error) {
+                console.warn('Kunde inte verifiera lösenordet eller ta bort veckan:', error);
+                showStatus('week-delete-status', error.message || 'Kunde inte verifiera lösenordet.', 'error');
+            }
+        }
+
+        async function reauthenticateTeacher(password) {
+            const currentSession = loadTeacherSession();
+            if (!currentSession?.user?.email || !currentSession.user.id) {
+                throw new Error('Lärarsessionen saknar användaruppgifter. Logga in igen.');
+            }
+
+            const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+                method: 'POST',
+                headers: {
+                    apikey: SUPABASE_PUBLIC_KEY,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ email: currentSession.user.email, password })
+            });
+            if (!response.ok) throw new Error('Lösenordet kunde inte verifieras.');
+
+            const refreshed = await response.json();
+            if (refreshed.user?.id !== currentSession.user.id) {
+                throw new Error('Lösenordet tillhör inte det inloggade lärarkontot.');
+            }
+            saveTeacherSession({
+                ...refreshed,
+                expires_at: Date.now() + refreshed.expires_in * 1000
+            });
+            if (!(await verifyTeacherAccess())) {
+                throw new Error('Kontot saknar lärarbehörighet.');
+            }
+        }
+
+        function cancelWeekDeletion() {
+            pendingWeekDeletion = null;
+            document.getElementById('delete-week-dialog').close();
+        }
+
+        function renderWeekControls() {
+            const weekList = document.getElementById('week-list');
+            const weekSelect = document.getElementById('event-week');
+            const weekEndSelect = document.getElementById('event-week-end');
+            if (!weekList || !weekSelect || !weekEndSelect) return;
+
+            const previousSelection = weekSelect.value;
+            const previousEndSelection = weekEndSelect.value;
+            weekList.innerHTML = '';
+            weekSelect.innerHTML = '';
+            weekEndSelect.innerHTML = '';
+            sharedWeeks.forEach((week) => {
+                const weekNumber = Number(week.week_number);
+                const option = document.createElement('option');
+                option.value = String(weekNumber);
+                option.textContent = `Vecka ${weekNumber}`;
+                weekSelect.appendChild(option);
+
+                const endOption = option.cloneNode(true);
+                weekEndSelect.appendChild(endOption);
+
+                const chip = document.createElement('span');
+                chip.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-300 text-xs font-semibold text-slate-700';
+                chip.appendChild(document.createTextNode(`Vecka ${weekNumber}`));
+                if (isTeacherAdmin) {
+                    const removeButton = document.createElement('button');
+                    removeButton.type = 'button';
+                    removeButton.className = 'text-rose-700 hover:text-rose-900';
+                    removeButton.setAttribute('aria-label', `Ta bort vecka ${weekNumber}`);
+                    removeButton.textContent = '×';
+                    removeButton.addEventListener('click', () => removeSharedWeek(weekNumber));
+                    chip.appendChild(removeButton);
+                }
+                weekList.appendChild(chip);
+            });
+
+            if (sharedWeeks.some((week) => Number(week.week_number) === Number(previousSelection))) {
+                weekSelect.value = previousSelection;
+            } else {
+                weekSelect.value = sharedWeeks[0] ? String(sharedWeeks[0].week_number) : '';
+            }
+            if (sharedWeeks.some((week) => Number(week.week_number) === Number(previousEndSelection))) {
+                weekEndSelect.value = previousEndSelection;
+            } else {
+                weekEndSelect.value = sharedWeeks[0] ? String(sharedWeeks[0].week_number) : '';
+            }
+        }
+
+        function updateEventTypeFields() {
+            const isHoliday = document.getElementById('event-type').value === 'holiday';
+            const weekEndSelect = document.getElementById('event-week-end');
+            document.getElementById('event-week-end-container').classList.toggle('hidden', !isHoliday);
+            document.getElementById('event-week-label').textContent = isHoliday ? 'Från vecka' : 'Vecka';
+            weekEndSelect.required = isHoliday;
+        }
+
+        function compareSubjects(a, b) {
+            return a.localeCompare(b, 'sv', { sensitivity: 'base', numeric: true });
+        }
+
+        function normalizeSubject(subject) {
+            return subject.trim().toLocaleLowerCase('sv');
+        }
+
+        function findSubjectSetting(subject) {
+            const normalizedSubject = normalizeSubject(subject);
+            return sharedSubjects.find((item) => normalizeSubject(item.subject) === normalizedSubject);
+        }
+
+        function getScheduleSubjects() {
+            const subjects = new Map();
+            const addSubject = (subject) => {
+                const normalizedSubject = normalizeSubject(subject);
+                if (normalizedSubject && !subjects.has(normalizedSubject)) {
+                    subjects.set(normalizedSubject, subject.trim());
+                }
+            };
+            document.querySelectorAll('#view-matrix tbody tr').forEach((row) => {
+                addSubject(row.querySelector('td:first-child')?.textContent || '');
+            });
+            sharedSubjects.forEach((item) => addSubject(item.subject));
+            sharedEvents.forEach((item) => addSubject(item.subject));
+            return Array.from(subjects.values()).sort(compareSubjects);
+        }
+
+        async function setSharedSubject(subject, enabled) {
+            const existing = findSubjectSetting(subject);
+            if (existing?.enabled === enabled) return existing.subject;
+
+            if (existing) {
+                await supabaseRequest(
+                    `${classTable('subjects')}?subject=eq.${encodeURIComponent(existing.subject)}`,
+                    { method: 'PATCH', body: { enabled }, admin: true, prefer: 'return=minimal' }
+                );
+                sharedSubjects = sharedSubjects.map((item) =>
+                    item === existing ? { ...item, enabled } : item
+                );
+                return existing.subject;
+            }
+
+            await supabaseRequest(classTable('subjects'), {
+                method: 'POST',
+                body: { subject, enabled },
+                admin: true,
+                prefer: 'return=minimal'
+            });
+            sharedSubjects.push({ subject, enabled });
+            return subject;
+        }
+
+        async function addSharedSubject(event) {
+            event.preventDefault();
+            if (!isTeacherAdmin) {
+                showStatus('event-form-status', 'Logga in med ett konto som har lärarbehörighet först.', 'error');
+                return;
+            }
+
+            const input = document.getElementById('new-subject-name');
+            const enteredSubject = input.value.trim();
+            if (!enteredSubject || enteredSubject.length > 80) {
+                showStatus('event-form-status', 'Ange ett ämnesnamn med högst 80 tecken.', 'error');
+                return;
+            }
+
+            const existingName = getScheduleSubjects().find(
+                (subject) => normalizeSubject(subject) === normalizeSubject(enteredSubject)
+            );
+            const subject = existingName || enteredSubject;
+            try {
+                await setSharedSubject(subject, true);
+                input.value = '';
+                renderSharedEvents();
+                showStatus('event-form-status', `Ämnet ${subject} har lagts till.`);
+            } catch (error) {
+                console.warn('Kunde inte lägga till ämnet:', error);
+                showStatus('event-form-status', error.message || 'Kunde inte lägga till ämnet.', 'error');
+            }
+        }
+
+        async function removeSharedSubject(subject) {
+            if (!isTeacherAdmin) {
+                showStatus('event-form-status', 'Logga in med lärarbehörighet för att ändra ämnen.', 'error');
+                return;
+            }
+
+            const setting = findSubjectSetting(subject);
+            if (setting?.enabled === false) {
+                try {
+                    await setSharedSubject(setting.subject, true);
+                    renderSharedEvents();
+                    showStatus('event-form-status', `Ämnet ${setting.subject} har återställts.`);
+                } catch (error) {
+                    console.warn('Kunde inte återställa ämnet:', error);
+                    showStatus('event-form-status', error.message || 'Kunde inte återställa ämnet.', 'error');
+                }
+                return;
+            }
+
+            if (!window.confirm(`Ta bort ämnet ${subject} och alla dess aktiviteter för klassen?`)) return;
+            try {
+                const removedEvents = sharedEvents.filter(
+                    (item) => normalizeSubject(item.subject) === normalizeSubject(subject)
+                );
+                await Promise.all(removedEvents.map((item) =>
+                    supabaseRequest(
+                        `${classTable('events')}?id=eq.${encodeURIComponent(item.id)}`,
+                        { method: 'PATCH', body: { is_active: false }, admin: true, prefer: 'return=minimal' }
+                    )
+                ));
+                sharedEvents = sharedEvents.filter(
+                    (item) => normalizeSubject(item.subject) !== normalizeSubject(subject)
+                );
+                removedEvents.forEach((item) => localStorage.removeItem(sharedTaskKey(item.id)));
+                await setSharedSubject(subject, false);
+                renderSharedEvents();
+                showStatus('event-form-status', `Ämnet ${subject} och dess aktiviteter har tagits bort.`);
+            } catch (error) {
+                console.warn('Kunde inte ta bort ämnet och dess aktiviteter:', error);
+                showStatus('event-form-status', error.message || 'Kunde inte ta bort ämnet.', 'error');
+            }
+        }
+
+        function renderSubjectManagement() {
+            const container = document.getElementById('subject-list');
+            const options = document.getElementById('event-subject-options');
+            if (!container || !options) return;
+            container.replaceChildren();
+            options.replaceChildren();
+
+            getScheduleSubjects().forEach((subject) => {
+                const setting = findSubjectSetting(subject);
+                const enabled = setting?.enabled !== false;
+                const option = document.createElement('option');
+                option.value = subject;
+                options.appendChild(option);
+
+                const item = document.createElement('span');
+                item.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-300 text-xs font-semibold text-slate-700';
+                item.appendChild(document.createTextNode(subject));
+                if (isTeacherAdmin) {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = enabled
+                        ? 'text-rose-700 hover:text-rose-900'
+                        : 'text-indigo-700 hover:text-indigo-900';
+                    button.textContent = enabled ? 'Ta bort' : 'Återställ';
+                    button.setAttribute(
+                        'aria-label',
+                        `${enabled ? 'Ta bort' : 'Återställ'} ämnet ${subject}`
+                    );
+                    button.addEventListener('click', () => removeSharedSubject(subject));
+                    item.appendChild(button);
+                }
+                container.appendChild(item);
+            });
+        }
+
+        async function addSharedEvent(event) {
+            event.preventDefault();
+            if (!isTeacherAdmin) {
+                showStatus('event-form-status', 'Logga in med ett konto som har lärarbehörighet först.', 'error');
+                return;
+            }
+
+            let subject = document.getElementById('event-subject').value.trim();
+            const type = document.getElementById('event-type').value;
+            const weekNumber = Number(document.getElementById('event-week').value);
+            const weekEndNumber = Number(document.getElementById('event-week-end').value);
+            const date = document.getElementById('event-date').value.trim();
+            const title = document.getElementById('event-title').value.trim();
+            const description = document.getElementById('event-description').value.trim();
+            const hasStartWeek = sharedWeeks.some((week) => Number(week.week_number) === weekNumber);
+            const hasEndWeek = type !== 'holiday' ||
+                sharedWeeks.some((week) => Number(week.week_number) === weekEndNumber);
+            if (!subject || !title || !hasStartWeek || !hasEndWeek) {
+                showStatus('event-form-status', 'Välj en vecka och fyll i både ämne och rubrik.', 'error');
+                return;
+            }
+
+            const existingName = getScheduleSubjects().find(
+                (name) => normalizeSubject(name) === normalizeSubject(subject)
+            );
+            subject = existingName || subject;
+            const newEvent = {
+                id: `${classTablePrefix}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+                week_number: weekNumber,
+                week_end_number: type === 'holiday' ? weekEndNumber : null,
+                subject,
+                event_type: type,
+                event_date: date,
+                title,
+                description
+            };
+            const submitButton = document.querySelector('#add-event-form button[type="submit"]');
+            submitButton.disabled = true;
+            try {
+                await setSharedSubject(subject, true);
+                const response = await supabaseRequest(classTable('events'), {
+                    method: 'POST',
+                    body: newEvent,
+                    admin: true,
+                    prefer: 'return=representation'
+                });
+                const createdEvents = await response.json();
+                sharedEvents.push(Array.isArray(createdEvents) && createdEvents[0] ? createdEvents[0] : newEvent);
+                document.getElementById('add-event-form').reset();
+                updateEventTypeFields();
+                renderSharedEvents();
+                showStatus('event-form-status', 'Aktiviteten har lagts till och synkas för klassen.');
+            } catch (error) {
+                console.warn('Kunde inte lägga till klassaktiviteten:', error);
+                showStatus('event-form-status', error.message || 'Kunde inte lägga till aktiviteten.', 'error');
+            } finally {
+                submitButton.disabled = false;
+            }
+        }
+
+        async function removeSharedEvent(eventId) {
+            if (!isTeacherAdmin) {
+                showStatus('event-form-status', 'Logga in med lärarbehörighet för att ta bort uppgifter.', 'error');
+                return;
+            }
+            if (!window.confirm('Ta bort den här aktiviteten för hela klassen?')) return;
+
+            try {
+                await supabaseRequest(`${classTable('events')}?id=eq.${encodeURIComponent(eventId)}`, {
+                    method: 'PATCH',
+                    body: { is_active: false },
+                    admin: true,
+                    prefer: 'return=minimal'
+                });
+                sharedEvents = sharedEvents.filter((item) => item.id !== eventId);
+                localStorage.removeItem(sharedTaskKey(eventId));
+                renderSharedEvents();
+                showStatus('event-form-status', 'Aktiviteten har tagits bort för klassen.');
+            } catch (error) {
+                console.warn('Kunde inte ta bort klassaktiviteten:', error);
+                showStatus('event-form-status', error.message || 'Kunde inte ta bort aktiviteten.', 'error');
+            }
+        }
+
+        function createRemoveEventButton(eventId) {
+            if (!isTeacherAdmin) return null;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'mt-2 text-[10px] font-semibold text-rose-700 hover:text-rose-900 hover:underline';
+            button.textContent = 'Ta bort för klassen';
+            button.addEventListener('click', () => removeSharedEvent(eventId));
+            return button;
+        }
+
+        function findOrCreateSubjectCell(subject, weekNumber) {
+            const rows = Array.from(document.querySelectorAll('#view-matrix tbody tr'));
+            const normalizedSubject = subject.toLocaleLowerCase('sv');
+            let row = rows.find((item) =>
+                item.querySelector('td:first-child')?.textContent.trim().toLocaleLowerCase('sv') === normalizedSubject
+            );
+            if (!row) {
+                row = document.createElement('tr');
+                row.dataset.userAddedSubject = 'true';
+                const subjectCell = document.createElement('td');
+                subjectCell.className = 'p-4 font-bold text-slate-800 align-top';
+                subjectCell.textContent = subject;
+                row.appendChild(subjectCell);
+                getWeekNumbers().forEach((number) => {
+                    const eventCell = document.createElement('td');
+                    eventCell.className = 'p-3 align-top space-y-2';
+                    eventCell.dataset.weekNumber = String(number);
+                    row.appendChild(eventCell);
+                });
+                document.querySelector('#view-matrix tbody').appendChild(row);
+            }
+            return row.querySelector(`:scope > td[data-week-number="${weekNumber}"]`);
+        }
+
+        function getWeekNumbers() {
+            return sharedWeeks.map((week) => Number(week.week_number));
+        }
+
+        function eventOccursInWeek(item, weekNumber) {
+            const startWeek = Number(item.week_number);
+            if (item.event_type !== 'holiday' || item.week_end_number == null) {
+                return startWeek === weekNumber;
+            }
+
+            const endWeek = Number(item.week_end_number);
+            return startWeek <= endWeek
+                ? weekNumber >= startWeek && weekNumber <= endWeek
+                : weekNumber >= startWeek || weekNumber <= endWeek;
+        }
+
+        function isSubjectEnabled(subject) {
+            return findSubjectSetting(subject)?.enabled !== false;
+        }
+
+        function renderWeekColumns() {
+            const weekNumbers = getWeekNumbers();
+            const headerRow = document.querySelector('#view-matrix thead tr');
+            Array.from(headerRow.children).slice(1).forEach((cell) => cell.remove());
+            weekNumbers.forEach((weekNumber) => {
+                const heading = document.createElement('th');
+                heading.className = 'p-4';
+                heading.textContent = `Vecka ${weekNumber}`;
+                headerRow.appendChild(heading);
+            });
+
+            document.querySelectorAll('#view-matrix tbody tr:not([data-user-added-subject])').forEach((row) => {
+                row.querySelectorAll(':scope > td[data-generated-week]').forEach((cell) => cell.remove());
+                const baseWeekCell = row.querySelector(':scope > td:nth-child(2)');
+                if (baseWeekCell) {
+                    baseWeekCell.dataset.weekNumber = '51';
+                    baseWeekCell.hidden = !weekNumbers.includes(51);
+                }
+                weekNumbers.filter((weekNumber) => weekNumber !== 51).forEach((weekNumber) => {
+                    const cell = document.createElement('td');
+                    cell.className = 'p-3 align-top space-y-2';
+                    cell.dataset.weekNumber = String(weekNumber);
+                    cell.dataset.generatedWeek = 'true';
+                    row.appendChild(cell);
+                });
+            });
+        }
+
+        function renderSharedEvents() {
+            document.querySelectorAll('#view-matrix .user-added-event').forEach((item) => item.remove());
+            document.querySelectorAll('#view-matrix tr[data-user-added-subject]').forEach((row) => row.remove());
+            renderWeekColumns();
+            document.querySelectorAll('#view-matrix tbody tr').forEach((row) => {
+                const subject = row.querySelector('td:first-child')?.textContent.trim();
+                const disabled = subject && !isSubjectEnabled(subject);
+                row.dataset.subjectDisabled = String(Boolean(disabled));
+                row.hidden = Boolean(disabled);
+            });
+
+            sharedSubjects
+                .filter((item) => item.enabled)
+                .forEach((item) => {
+                    getWeekNumbers().forEach((weekNumber) => {
+                        findOrCreateSubjectCell(item.subject, weekNumber);
+                    });
+                });
+
+            const eventStyles = {
+                lesson: { card: 'bg-sky-50 border border-sky-200', label: 'text-sky-600', name: 'Lektion' },
+                homework: { card: 'bg-emerald-50 border border-emerald-200', label: 'text-emerald-600', name: 'Läxa' },
+                holiday: { card: 'bg-purple-50 border border-purple-200', label: 'text-purple-600', name: 'Lov' },
+                assignment: { card: 'bg-amber-50 border border-amber-200', label: 'text-amber-600', name: 'Inlämning' },
+                exam: { card: 'bg-rose-50 border border-rose-200/80', label: 'text-rose-500', name: 'Prov' }
+            };
+
+            sharedEvents.forEach((item) => {
+                if (!isSubjectEnabled(item.subject)) return;
+                getWeekNumbers()
+                    .filter((weekNumber) => eventOccursInWeek(item, weekNumber))
+                    .forEach((weekNumber) => {
+                        const cell = findOrCreateSubjectCell(item.subject, weekNumber);
+                        if (!cell) return;
+                        const eventCard = document.createElement('div');
+                        const eventStyle = eventStyles[item.event_type] || eventStyles.assignment;
+                        eventCard.className = `p-3 rounded-xl space-y-2 user-added-event ${eventStyle.card}`;
+                        eventCard.dataset.customEventId = item.id;
+
+                        const eventLabel = document.createElement('span');
+                        eventLabel.className = `text-[10px] font-bold uppercase tracking-wider block ${eventStyle.label}`;
+                        const timingLabel = item.event_type === 'holiday'
+                            ? `Vecka ${item.week_number}–${item.week_end_number}`
+                            : item.event_date;
+                        eventLabel.textContent = [eventStyle.name, timingLabel]
+                            .filter(Boolean)
+                            .join(' · ');
+                        const title = document.createElement('div');
+                        title.className = 'font-bold text-slate-800';
+                        title.textContent = item.title;
+                        eventCard.append(eventLabel, title);
+
+                        if (item.description) {
+                            const description = document.createElement('div');
+                            description.className = 'text-[11px] text-slate-700';
+                            description.textContent = item.description;
+                            eventCard.appendChild(description);
+                        }
+
+                        if (item.event_type !== 'lesson' && item.event_type !== 'holiday') {
+                            const completionLabel = document.createElement('label');
+                            completionLabel.className = 'flex items-center gap-2 cursor-pointer select-none pt-1 border-t border-slate-300/60';
+                            const checkbox = document.createElement('input');
+                            checkbox.type = 'checkbox';
+                            checkbox.className = 'task-checkbox rounded text-emerald-600 focus:ring-emerald-500';
+                            checkbox.dataset.taskKey = sharedTaskKey(item.id);
+                            checkbox.setAttribute('onchange', 'toggleTask(this)');
+                            const completionText = document.createElement('span');
+                            completionText.className = 'task-text text-[11px] font-medium text-slate-700';
+                            completionText.textContent = item.event_type === 'exam'
+                                ? 'Genomfört prov'
+                                : item.event_type === 'homework'
+                                    ? 'Gjort läxan'
+                                    : 'Lämnat in uppgiften';
+                            completionLabel.append(checkbox, completionText);
+                            eventCard.appendChild(completionLabel);
+                        }
+
+                        const removeButton = createRemoveEventButton(item.id);
+                        if (removeButton) eventCard.appendChild(removeButton);
+                        cell.appendChild(eventCard);
+                    });
+            });
+
+            renderWeekHeading();
+            renderWeekControls();
+            renderSubjectManagement();
+            refreshScheduleViews();
+        }
+
+        function renderWeekHeading() {
+            const weekNumbers = getWeekNumbers();
+            const heading = document.getElementById('week-heading');
+            if (!heading) return;
+            heading.textContent = weekNumbers.length
+                ? `${activeClass} · ${weekNumbers.length === 1 ? 'Vecka' : 'Veckor'} ${weekNumbers.join(', ')}`
+                : `${activeClass} · Inga veckor`;
+            document.title = weekNumbers.length
+                ? `${activeClass} · ${weekNumbers.map((number) => `V.${number}`).join(', ')}`
+                : `${activeClass} · Schemaöversikt`;
+        }
+
+        function refreshScheduleViews() {
+            assignTaskIds();
+            buildCardView();
+            initSubjects();
+            loadTaskStates();
+            renderSubjectChips();
+            applySubjectFilter();
+        }
+
+        // Ger varje uppgift ett stabilt ID så att status kan sparas i localStorage.
+        function assignTaskIds() {
+            const checkboxes = document.querySelectorAll('#view-matrix .task-checkbox');
+            checkboxes.forEach((checkbox, index) => {
+                if (!checkbox.dataset.taskKey) {
+                    if (!checkbox.id) checkbox.id = `task-${index + 1}`;
+                    checkbox.dataset.taskKey = checkbox.id;
+                }
+            });
+        }
+
+        // Bygger veckovyn från tabellen. Varje kort representerar en vecka
+        // och innehåller alla ämnen som hör till den veckan.
+        function buildCardView() {
+            const container = document.getElementById('cards-view');
+            const rows = Array.from(document.querySelectorAll('#view-matrix tbody tr'));
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            const weekNumbers = getWeekNumbers();
+            if (!weekNumbers.length) {
+                const emptyState = document.createElement('p');
+                emptyState.className = 'bg-white p-6 rounded-xl border border-slate-200 text-sm text-slate-600';
+                emptyState.textContent = 'Inga veckor har lagts till i schemat ännu.';
+                container.appendChild(emptyState);
+                return;
+            }
+            for (const weekNumber of weekNumbers) {
+                const weekCard = document.createElement('section');
+                weekCard.className = 'week-card bg-white rounded-xl border border-slate-200 shadow-sm';
+                weekCard.dataset.week = String(weekNumber);
+
+                const subjectEntries = [];
+
+                rows.forEach(row => {
+                    if (row.dataset.subjectDisabled === 'true') return;
+                    const cells = row.querySelectorAll(':scope > td');
+                    const subject = cells[0]?.textContent.trim();
+                    const cell = row.querySelector(`:scope > td[data-week-number="${weekNumber}"]`);
+                    if (!subject || !cell) return;
+
+                    const rawText = cell.textContent.replace(/\s+/g, ' ').trim();
+                    if (!rawText || rawText === '—') return;
+
+                    subjectEntries.push({ subject, cell });
+                });
+
+                const header = document.createElement('div');
+                header.className = 'week-card-header';
+                header.innerHTML = `
+                    <h2 class="flex items-center gap-2">
+                        <i class="fa-regular fa-calendar text-white"></i>
+                        Vecka ${weekNumber}
+                    </h2>
+                    <span class="text-xs font-semibold text-white whitespace-nowrap">
+                        ${subjectEntries.length} ämnen med innehåll
+                    </span>
+                `;
+                weekCard.appendChild(header);
+
+                const body = document.createElement('div');
+                body.className = 'week-card-body';
+
+                const subjectGrid = document.createElement('div');
+                subjectGrid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch';
+
+                subjectEntries.forEach(({ subject, cell }) => {
+                    const subjectCard = document.createElement('article');
+                    subjectCard.className = 'weekly-subject-card';
+                    subjectCard.dataset.subject = subject;
+
+                    const subjectTitle = document.createElement('h3');
+                    subjectTitle.className = 'weekly-subject-title';
+                    subjectTitle.textContent = subject;
+                    subjectCard.appendChild(subjectTitle);
+
+                    const content = document.createElement('div');
+                    content.className = 'weekly-subject-content';
+
+                    // Skapar ett separat eventkort för varje faktisk aktivitet.
+                    // Om en tabellcell innehåller både en lektion och en separat
+                    // uppgift/läxa delas de upp, så att läxan blir tydligt märkt.
+                    Array.from(cell.children).forEach(sourceEvent => {
+                        const directChildren = Array.from(sourceEvent.children);
+                        const hasTaskGroup = directChildren.some(el => el.querySelector?.('.task-checkbox'));
+                        const hasDirectLabelOrSpan = directChildren.some(el =>
+                            el.matches('label, span')
+                        );
+
+                        let groups = [sourceEvent];
+                        if (directChildren.length > 1 &&
+                            directChildren.every(el => el.tagName === 'DIV') &&
+                            hasTaskGroup && !hasDirectLabelOrSpan) {
+                            groups = directChildren;
+                        }
+
+                        groups.forEach(group => {
+                            const event = document.createElement('div');
+                            const groupText = group.textContent.replace(/\s+/g, ' ').trim();
+                            const sourceClasses = group.className || '';
+                            const taskSource = group.querySelector(':scope > label');
+                            const labelSource = group.querySelector(':scope > span');
+                            const innerDivs = Array.from(group.children).filter(el =>
+                                el !== taskSource && el !== labelSource
+                            );
+
+                            // En renodlad uppgiftsgrupp (som Kreativt skrivande)
+                            // är själva uppgiften en läxa.
+                            const isHomeworkGroup = !!taskSource &&
+    !labelSource &&
+    !sourceClasses.includes('bg-amber-50') &&
+    !/prov|exam|inlämning/i.test(groupText);
+
+let type = 'lesson';
+
+if (sourceClasses.includes('bg-rose-50') || /prov|exam/i.test(groupText)) {
+    type = 'exam';
+} else if (sourceClasses.includes('bg-amber-50') || /inlämning/i.test(groupText)) {
+    type = 'assignment';
+} else if (isHomeworkGroup || sourceClasses.includes('bg-emerald-50') || /läxa|homework/i.test(groupText)) {
+    type = 'homework';
+} else if (sourceClasses.includes('bg-purple-50') || /lov|holiday/i.test(groupText)) {
+    type = 'holiday';
+} else if (/studiebesök|fältstudie/i.test(groupText)) {
+    type = 'fieldtrip';
+} else if (/inställt|ingen lektion/i.test(groupText)) {
+    type = 'cancelled';
+}
+
+                            event.className = `weekly-event ${type}`;
+
+                            if (isHomeworkGroup) {
+                                const label = document.createElement('span');
+                                label.className = 'weekly-event-label';
+                                label.textContent = 'Läxa';
+                                event.appendChild(label);
+
+                                const task = taskSource.cloneNode(true);
+                                const checkbox = task.querySelector('.task-checkbox');
+                                if (checkbox) {
+                                    const key = checkbox.dataset.taskKey || checkbox.id || '';
+                                    checkbox.removeAttribute('id');
+                                    checkbox.dataset.taskKey = key;
+                                    checkbox.setAttribute('aria-label', 'Markera läxa som klar');
+                                }
+                                task.classList.add('weekly-homework-task');
+                                event.appendChild(task);
+                            } else {
+                                if (labelSource) {
+                                    const label = document.createElement('span');
+                                    label.className = 'weekly-event-label';
+                                    label.textContent = labelSource.textContent.trim();
+                                    event.appendChild(label);
+                                }
+
+                                const contentChildren = innerDivs.length
+                                    ? innerDivs
+                                    : Array.from(group.children).filter(el => el !== taskSource && el !== labelSource);
+
+                                contentChildren.forEach((source, index) => {
+                                    const clone = source.cloneNode(true);
+                                    clone.removeAttribute('class');
+                                    clone.className = index === 0
+                                        ? 'weekly-event-title'
+                                        : 'weekly-event-subtitle';
+                                    event.appendChild(clone);
+                                });
+
+                                if (taskSource) {
+                                    const taskWrap = document.createElement('div');
+                                    taskWrap.className = 'weekly-event-task';
+                                    const task = taskSource.cloneNode(true);
+                                    const checkbox = task.querySelector('.task-checkbox');
+
+                                    if (checkbox) {
+                                        const key = checkbox.dataset.taskKey || checkbox.id || '';
+                                        checkbox.removeAttribute('id');
+                                        checkbox.dataset.taskKey = key;
+                                        checkbox.setAttribute('aria-label', 'Markera uppgift som klar');
+                                    }
+
+                                    taskWrap.appendChild(task);
+                                    event.appendChild(taskWrap);
+                                }
+                            }
+
+                            const removeButton = createRemoveEventButton(group.dataset.customEventId);
+                            if (removeButton) event.appendChild(removeButton);
+                            content.appendChild(event);
+                        });
+                    });
+
+                    if (!content.children.length) {
+                        const event = document.createElement('div');
+                        event.className = 'weekly-event cancelled';
+                        event.textContent = cell.textContent.trim();
+                        content.appendChild(event);
+                    }
+
+                    subjectCard.appendChild(content);
+                    subjectGrid.appendChild(subjectCard);
+                });
+
+                body.appendChild(subjectGrid);
+                weekCard.appendChild(body);
+                container.appendChild(weekCard);
+            }
+
+        }
+
+        function escapeHtml(value) {
+            const div = document.createElement('div');
+            div.textContent = value;
+            return div.innerHTML;
+        }
+
+        // Samla alla ämnen från både kortvyn och tabellen.
+        function initSubjects() {
+            const previousSelection = selectedSubjects;
+            const currentSubjects = new Set();
+            document.querySelectorAll('.weekly-subject-card, #view-matrix tbody tr').forEach(item => {
+                if (item.matches('#view-matrix tbody tr') && item.dataset.subjectDisabled === 'true') return;
+                const subj = item.dataset.subject || item.querySelector('td:first-child')?.textContent.trim();
+                if (subj) {
+                    item.dataset.subject = subj;
+                    currentSubjects.add(subj);
+                }
+            });
+            allSubjects = currentSubjects;
+            selectedSubjects = new Set(
+                Array.from(previousSelection).filter((subject) => currentSubjects.has(subject))
+            );
+            currentSubjects.forEach((subject) => {
+                if (!previousSelection.has(subject)) selectedSubjects.add(subject);
+            });
+            renderSubjectChips();
+        }
+
+        function renderSubjectChips() {
+            const container = document.getElementById('subject-chips-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            Array.from(allSubjects).sort(compareSubjects).forEach(subj => {
+                const isSelected = selectedSubjects.has(subj);
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.onclick = () => toggleSubjectFilter(subj);
+                button.className = isSelected
+                    ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-600 text-white border border-slate-600 shadow-sm hover:bg-slate-700 transition flex items-center gap-1.5 cursor-pointer'
+                    : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-300 hover:bg-slate-100 transition flex items-center gap-1.5 cursor-pointer';
+                button.innerHTML = `<i class="fa-solid fa-${isSelected ? 'check' : 'plus'} text-[10px]"></i> ${escapeHtml(subj)}`;
+                container.appendChild(button);
+            });
+
+            const badge = document.getElementById('subject-count-badge');
+            if (badge) badge.textContent = `${selectedSubjects.size}/${allSubjects.size}`;
+        }
+
+        function toggleSubjectFilter(subj) {
+            if (selectedSubjects.has(subj)) selectedSubjects.delete(subj);
+            else selectedSubjects.add(subj);
+            renderSubjectChips();
+            applySubjectFilter();
+        }
+
+        function selectAllSubjects(select) {
+            selectedSubjects = select ? new Set(allSubjects) : new Set();
+            renderSubjectChips();
+            applySubjectFilter();
+        }
+
+        function applySubjectFilter() {
+            // I tabellvyn döljs hela ämnesraden.
+            document.querySelectorAll('#view-matrix tbody tr').forEach(row => {
+                row.style.display = row.dataset.subjectDisabled === 'true' || !selectedSubjects.has(row.dataset.subject)
+                    ? 'none'
+                    : '';
+            });
+
+            // I veckovyn döljs bara ämnet inne i respektive veckokort.
+            document.querySelectorAll('.weekly-subject-card').forEach(subjectBlock => {
+                subjectBlock.style.display = selectedSubjects.has(subjectBlock.dataset.subject) ? '' : 'none';
+            });
+
+            updateProgress();
+        }
+
+        // Räknar varje uppgift en gång, även om den visas både i kort- och tabellvyn.
+        function updateProgress() {
+            const checkboxes = Array.from(document.querySelectorAll('.task-checkbox'));
+            const tasks = new Map();
+
+            checkboxes.forEach(cb => {
+                const key = cb.dataset.taskKey || cb.id;
+                if (!key) return;
+                if (!tasks.has(key)) tasks.set(key, cb.checked);
+            });
+
+            let visibleKeys = new Set();
+            document.querySelectorAll('.weekly-subject-card').forEach(subjectBlock => {
+                if (subjectBlock.style.display === 'none') return;
+                subjectBlock.querySelectorAll('.task-checkbox').forEach(cb => {
+                    const key = cb.dataset.taskKey || cb.id;
+                    if (key) visibleKeys.add(key);
+                });
+            });
+
+            // Om veckovyn saknas används alla uppgifter som reserv.
+            if (!document.querySelectorAll('.weekly-subject-card').length) visibleKeys = new Set(tasks.keys());
+
+            let checked = 0;
+            visibleKeys.forEach(key => {
+                if (tasks.get(key)) checked++;
+            });
+
+            const total = visibleKeys.size;
+            const percentage = total ? Math.round((checked / total) * 100) : 0;
+            const progressText = document.getElementById('progress-text');
+            const progressBar = document.getElementById('progress-bar');
+
+            if (progressText) progressText.textContent = `${checked} av ${total} klart (${percentage}%)`;
+            if (progressBar) progressBar.style.width = `${percentage}%`;
+
+            document.querySelectorAll('.task-checkbox').forEach(cb => {
+                const label = cb.closest('label');
+                if (label) label.classList.toggle('task-completed', cb.checked);
+            });
+        }
+
+        function bindTaskEvents() {
+            document.querySelectorAll('.task-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', () => toggleTask(checkbox));
+            });
+        }
+
+        function toggleTask(checkbox) {
+            const key = checkbox.dataset.taskKey || checkbox.id;
+            if (!key) return;
+
+            localStorage.setItem(key, checkbox.checked ? 'true' : 'false');
+
+            // Synka samma uppgift mellan kortvyn och tabellvyn.
+            document.querySelectorAll(`.task-checkbox[data-task-key="${CSS.escape(key)}"]`).forEach(cb => {
+                cb.checked = checkbox.checked;
+                const label = cb.closest('label');
+                if (label) label.classList.toggle('task-completed', checkbox.checked);
+            });
+
+            updateProgress();
+        }
+
+        function loadTaskStates() {
+            document.querySelectorAll('.task-checkbox').forEach(cb => {
+                const key = cb.dataset.taskKey || cb.id;
+                if (!key) return;
+                cb.checked = localStorage.getItem(key) === 'true';
+            });
+        }
+
+        function toggleSensoryCalm() {
+            document.body.classList.toggle('sensory-calm');
+        }
+
+        function switchView(view) {
+            const cardsView = document.getElementById('cards-view');
+            const matrixView = document.getElementById('view-matrix');
+            const btnCards = document.getElementById('btn-cards');
+            const btnTable = document.getElementById('btn-table');
+            if (!cardsView || !matrixView) return;
+
+            const active = 'px-4 py-2 text-sm font-semibold rounded-lg border theme-bg text-white border-slate-700 transition shadow-sm hover:opacity-90';
+            const inactive = 'px-4 py-2 text-sm font-semibold rounded-lg border bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition shadow-sm';
+
+            if (view === 'matrix') {
+                cardsView.classList.add('hidden');
+                matrixView.classList.remove('hidden');
+                if (btnTable) btnTable.className = active;
+                if (btnCards) btnCards.className = inactive;
+            } else {
+                matrixView.classList.add('hidden');
+                cardsView.classList.remove('hidden');
+                if (btnCards) btnCards.className = active;
+                if (btnTable) btnTable.className = inactive;
+            }
+        }
+    </script>
+</body>
+</html>

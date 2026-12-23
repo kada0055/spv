@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff8f8" />
+  <title>SPV | Välkommen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #35151f;
+      --muted: #79515c;
+      --berry: #881337;
+      --line: rgba(91, 39, 43, .12);
+      --shadow: 0 16px 42px rgba(83, 24, 43, .09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 2rem 1.25rem;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(ellipse at 9% 8%, rgba(251, 207, 220, .36), transparent 28rem),
+        radial-gradient(ellipse at 93% 90%, rgba(228, 234, 241, .62), transparent 30rem),
+        #fbfaf9;
+    }
+
+    main {
+      width: min(100%, 900px);
+      text-align: center;
+    }
+
+    .intro { margin: 0 auto 2.5rem; }
+
+    .brand {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: .42rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .75);
+      color: var(--berry);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: clamp(2.6rem, 8vw, 4.8rem);
+      font-weight: 700;
+      letter-spacing: -.045em;
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      max-width: 580px;
+      margin: 1rem auto 0;
+      color: var(--muted);
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+      line-height: 1.65;
+    }
+
+    .events {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .section-heading {
+      margin: 0 0 .9rem;
+      text-align: left;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.5rem;
+    }
+
+    .class-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+      gap: .8rem;
+      margin-bottom: 2rem;
+    }
+
+    .class-card {
+      display: flex;
+      min-height: 92px;
+      align-items: center;
+      gap: .8rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .88);
+      box-shadow: var(--shadow);
+      color: inherit;
+      text-align: left;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .class-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(136, 19, 55, .25);
+      box-shadow: 0 18px 38px rgba(83, 24, 43, .13);
+    }
+
+    .class-card:focus-visible {
+      outline: 3px solid rgba(136, 19, 55, .45);
+      outline-offset: 3px;
+    }
+
+    .class-card svg { width: 24px; height: 24px; }
+    .class-card strong { font-size: .95rem; }
+    .class-card .arrow { font-size: 1.2rem; }
+
+    .event-card {
+      position: relative;
+      display: flex;
+      min-height: 210px;
+      align-items: center;
+      gap: 1.25rem;
+      overflow: hidden;
+      padding: clamp(1.25rem, 4vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .88);
+      box-shadow: var(--shadow);
+      color: inherit;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .event-card::after {
+      position: absolute;
+      right: -42px;
+      top: -54px;
+      width: 170px;
+      height: 170px;
+      border: 1px solid rgba(136, 19, 55, .08);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .event-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(136, 19, 55, .25);
+      box-shadow: 0 22px 48px rgba(83, 24, 43, .14);
+    }
+
+    .event-card:focus-visible {
+      outline: 3px solid rgba(136, 19, 55, .45);
+      outline-offset: 4px;
+    }
+
+    .event-icon {
+      display: grid;
+      width: 72px;
+      height: 72px;
+      flex: 0 0 72px;
+      place-items: center;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fce8ec, #fff5e9);
+      color: var(--berry);
+    }
+
+    .event-icon svg { width: 34px; height: 34px; }
+
+    .event-copy { position: relative; z-index: 1; }
+
+    .event-label {
+      display: block;
+      margin-bottom: .35rem;
+      color: var(--berry);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      letter-spacing: -.025em;
+    }
+
+    .event-copy p {
+      margin: .45rem 0 0;
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.55;
+    }
+
+    .arrow {
+      position: relative;
+      z-index: 1;
+      margin-left: auto;
+      color: var(--berry);
+      font-size: 1.5rem;
+      transition: transform .2s ease;
+    }
+
+    .event-card:hover .arrow { transform: translateX(4px); }
+
+    footer {
+      margin-top: 2rem;
+      color: #896d71;
+      font-family: 'Nunito', sans-serif;
+      font-size: .88rem;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 1.5rem 1rem; }
+      .intro { margin-bottom: 1.8rem; }
+      .event-card { min-height: 185px; gap: .9rem; }
+      .event-icon { width: 58px; height: 58px; flex-basis: 58px; border-radius: 17px; }
+      .event-icon svg { width: 29px; height: 29px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <span class="brand">SPV</span>
+      <h1>Välkommen!</h1>
+      <p class="subtitle">Välj din klass för att se veckoschemat. Här hittar du också information om aktuella evenemang.</p>
+    </header>
+
+    <h2 class="section-heading">Välj klass</h2>
+    <nav class="class-options" aria-label="Klasser">
+      <a class="class-card" href="spvsab25.html?class=SPVSAB26"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg><strong>SPVSAB26</strong><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="class-card" href="spvsab25.html?class=SPVSAB25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg><strong>SPVSAB25</strong><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="class-card" href="spvsab25.html?class=SPVSAB24"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg><strong>SPVSAB24</strong><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="class-card" href="spvsab25.html?class=SPVTE26"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg><strong>SPVTE26</strong><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="class-card" href="spvsab25.html?class=SPVTE25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg><strong>SPVTE25</strong><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="class-card" href="spvsab25.html?class=SPVTE24"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg><strong>SPVTE24</strong><span class="arrow" aria-hidden="true">→</span></a>
+    </nav>
+
+    <h2 class="section-heading">Aktuella evenemang</h2>
+    <section class="events" aria-label="Aktuella evenemang">
+      <a class="event-card" href="julavslutning.html">
+        <span class="event-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="5" width="17" height="16" rx="2.5" />
+            <path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h2M14 13h2M8 17h2" />
+          </svg>
+        </span>
+        <span class="event-copy">
+          <span class="event-label">Evenemang · 2026</span>
+          <h2>Julavslutning 2026</h2>
+          <p>Gå vidare till information och årets smaktester.</p>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <footer>SPV</footer>
+  </main>
+</body>
+</html>

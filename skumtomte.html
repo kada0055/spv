@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skumtomtetestet 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFF6F7;
+      color: #2B1218;
+      margin: 0;
+      padding: 0;
+    }
+    .santa-btn {
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .santa-btn:active {
+      transform: scale(0.93);
+    }
+  
+    /* =========================================================
+       VISUELL FINJUSTERING – behåller befintlig funktionalitet
+       ========================================================= */
+    :root {
+      --berry: #881337;
+      --berry-dark: #5f0b24;
+      --berry-bright: #be123c;
+      --rose-soft: #fff1f3;
+      --ink: #35151f;
+      --muted: #79515c;
+      --line: rgba(136, 19, 55, .12);
+      --card-shadow: 0 12px 32px rgba(83, 24, 43, .07);
+      --card-shadow-hover: 0 18px 38px rgba(83, 24, 43, .13);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(ellipse at 8% 4%, rgba(251, 207, 220, .55), transparent 30rem),
+        radial-gradient(ellipse at 92% 18%, rgba(255, 228, 214, .55), transparent 27rem),
+        #fff8f8;
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid rgba(225, 29, 72, .35);
+      outline-offset: 3px;
+    }
+
+    header {
+      background: linear-gradient(112deg, #5f0b24 0%, #881337 58%, #a3133d 100%) !important;
+      border-bottom: 0 !important;
+      box-shadow: 0 8px 26px rgba(75, 12, 32, .2) !important;
+    }
+
+    header > div {
+      min-height: 78px;
+      padding-top: .8rem !important;
+      padding-bottom: .8rem !important;
+    }
+
+    #header-title { letter-spacing: -.035em; }
+    #sync-status-badge { border: 1px solid rgba(255,255,255,.12); }
+
+    #main-nav {
+      padding: 5px !important;
+      border-radius: 15px !important;
+      background: rgba(45, 5, 19, .3) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    #main-nav button {
+      min-height: 38px;
+      border-radius: 11px !important;
+      padding-inline: 13px !important;
+    }
+
+    main {
+      max-width: 1120px !important;
+      padding-top: 2rem !important;
+      padding-bottom: 2rem;
+    }
+
+    #view-vote, #view-results, #view-admin { gap: 1.35rem; }
+
+    #view-vote > div:first-child,
+    #view-results > div:first-child,
+    #view-admin > div.bg-white {
+      border: 1px solid rgba(136, 19, 55, .10) !important;
+      border-radius: 22px !important;
+      box-shadow: var(--card-shadow) !important;
+    }
+
+    #view-vote > div:first-child {
+      padding: clamp(1.15rem, 3vw, 1.75rem) !important;
+      background: linear-gradient(125deg, #fff 0%, #fff8fa 100%);
+    }
+
+    #view-vote > div:first-child p {
+      line-height: 1.6;
+      max-width: 58ch;
+    }
+
+    input {
+      min-height: 44px;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    input:focus {
+      background: #fff !important;
+      border-color: #e11d48 !important;
+      box-shadow: 0 0 0 4px rgba(225, 29, 72, .09);
+      outline: none;
+    }
+
+    #flavors-grid { gap: 1.15rem !important; }
+
+    #flavors-grid > div {
+      border: 1px solid rgba(136, 19, 55, .13) !important;
+      border-radius: 22px !important;
+      box-shadow: 0 7px 22px rgba(83, 24, 43, .055);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    #flavors-grid > div:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    #flavors-grid > div:has(button.bg-rose-50) {
+      box-shadow: 0 10px 28px rgba(190, 18, 60, .12);
+    }
+
+    #flavors-grid > div > div:first-child {
+      height: 190px !important;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,255,255,.95), rgba(255,248,249,.7) 68%),
+        #fff8f9 !important;
+      border-bottom: 1px solid rgba(136, 19, 55, .09) !important;
+      padding: 12px !important;
+    }
+
+    #flavors-grid > div > div:nth-child(2) {
+      padding: 1.1rem 1.15rem 1.2rem !important;
+      gap: .85rem !important;
+    }
+
+    #flavors-grid h3 {
+      font-size: 1.12rem;
+      letter-spacing: -.025em;
+    }
+
+    #flavors-grid p {
+      line-height: 1.45;
+      color: var(--muted) !important;
+    }
+
+    #flavors-grid button.santa-btn {
+      min-height: 74px;
+      border-radius: 13px !important;
+      background: #fff8f9;
+      transition: transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+
+    #flavors-grid button.santa-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(190, 18, 60, .45);
+      box-shadow: 0 5px 12px rgba(136, 19, 55, .08);
+    }
+
+    #flavors-grid button.santa-btn:active { transform: scale(.96); }
+    #flavors-grid button.santa-btn svg { height: 34px; width: 23px; }
+
+    #vote-success-banner {
+      border-radius: 20px !important;
+      box-shadow: var(--card-shadow);
+    }
+
+    #vote-error-box {
+      border-radius: 15px !important;
+      border-width: 1px !important;
+    }
+
+    #view-vote > div.sticky {
+      bottom: 14px !important;
+      border: 1px solid rgba(136, 19, 55, .16) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 12px 34px rgba(65, 12, 30, .17) !important;
+      padding: 12px 14px !important;
+    }
+
+    #submit-vote-btn, #toggle-winner-btn, #view-admin button[onclick="saveAdminSettings()"] {
+      background: linear-gradient(110deg, #be123c, #9f1239) !important;
+      box-shadow: 0 5px 14px rgba(159, 18, 57, .2) !important;
+      transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+    }
+
+    #submit-vote-btn:hover, #toggle-winner-btn:hover,
+    #view-admin button[onclick="saveAdminSettings()"]:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(159, 18, 57, .25) !important;
+    }
+
+    #submit-vote-btn:disabled { opacity: .7; cursor: wait; }
+
+    #view-results > div:first-child {
+      padding: 1.15rem !important;
+      background: linear-gradient(125deg, #fff, #fff8fa);
+    }
+
+    #leaderboard-list > div {
+      border: 1px solid rgba(136, 19, 55, .12) !important;
+      border-radius: 19px !important;
+      box-shadow: 0 6px 20px rgba(83, 24, 43, .055);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    #leaderboard-list > div:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--card-shadow);
+    }
+
+    #leaderboard-list > div:first-child:not(:has(.text-stone-400)) {
+      background: linear-gradient(110deg, #fffaf0, #fff) !important;
+    }
+
+    #winner-banner {
+      border-radius: 24px !important;
+      box-shadow: 0 16px 38px rgba(136, 19, 55, .2) !important;
+    }
+
+    #results-hidden-box {
+      background: linear-gradient(135deg, #5f0b24, #a3133d) !important;
+      border-width: 2px !important;
+      border-radius: 24px !important;
+    }
+
+    #view-admin { gap: 1.25rem !important; }
+    #view-admin > div.bg-white {
+      padding: clamp(1rem, 2.5vw, 1.5rem) !important;
+    }
+
+    #admin-flavors-preview > div {
+      border-radius: 14px !important;
+      background: #fff8f9 !important;
+      border-color: rgba(136, 19, 55, .12) !important;
+      padding: .8rem !important;
+    }
+
+    #admin-toast { border-radius: 14px !important; }
+
+    @media (min-width: 768px) {
+      #flavors-grid > div > div:first-child { height: 205px !important; }
+      #view-vote > div.sticky { padding-inline: 18px !important; }
+    }
+
+    @media (max-width: 640px) {
+      main { padding: 1rem  .85rem 1.5rem !important; }
+      header > div { min-height: 68px; }
+      #header-title { font-size: 1.05rem !important; }
+      #flavors-grid { gap: .9rem !important; }
+      #flavors-grid > div { border-radius: 19px !important; }
+      #flavors-grid > div > div:first-child { height: 180px !important; }
+      #flavors-grid button.santa-btn { min-height: 68px; }
+      #view-vote > div.sticky {
+        bottom: 8px !important;
+        padding: 10px !important;
+        gap: .6rem !important;
+      }
+      #submit-vote-btn { padding-block: .85rem !important; }
+      #leaderboard-list > div { padding: .8rem !important; }
+      #leaderboard-list > div > div { gap: .65rem !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+
+  
+    /* Header – lugnare, elegantare juluttryck */
+    header {
+      color: #fdf8f3 !important;
+      background: linear-gradient(115deg, #263f36 0%, #304b40 58%, #3b5748 100%) !important;
+      border: 0 !important;
+      box-shadow: 0 5px 18px rgba(28, 48, 39, .13) !important;
+    }
+
+    header > div {
+      max-width: 1120px !important;
+      min-height: 82px;
+      padding: 14px 20px !important;
+      gap: 18px !important;
+    }
+
+    header > div > div:first-child {
+      gap: 13px !important;
+    }
+
+    header > div > div:first-child > div:first-child {
+      background: rgba(255,255,255,.09) !important;
+      border: 1px solid rgba(255,255,255,.16) !important;
+      border-radius: 13px !important;
+      padding: 7px !important;
+    }
+
+    header > div > div:first-child > div:first-child svg {
+      width: 25px !important;
+      height: 34px !important;
+    }
+
+    #header-title {
+      color: #fffaf4 !important;
+      font-size: clamp(1.05rem, 2vw, 1.28rem) !important;
+      font-weight: 800 !important;
+      letter-spacing: -.045em !important;
+      line-height: 1.15 !important;
+    }
+
+    header #header-title + div {
+      margin-top: 5px;
+      gap: 7px !important;
+      color: #d8e4dc !important;
+      font-size: 11px !important;
+      letter-spacing: .01em;
+    }
+
+    #sync-status-badge {
+      padding: 3px 8px !important;
+      border-radius: 999px !important;
+      background: rgba(255,255,255,.10) !important;
+      color: #c93b6b !important;
+      border: 1px solid rgba(255,255,255,.13) !important;
+      font-size: 10px !important;
+      font-weight: 600 !important;
+    }
+
+    #main-nav {
+      display: flex !important;
+      gap: 4px !important;
+      padding: 4px !important;
+      border: 1px solid rgba(255,255,255,.14) !important;
+      border-radius: 13px !important;
+      background: rgba(17, 36, 28, .22) !important;
+      box-shadow: none !important;
+      backdrop-filter: blur(8px);
+    }
+
+    #main-nav button {
+      min-height: 35px !important;
+      padding: 7px 11px !important;
+      border-radius: 9px !important;
+      color: #e7eee9 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      font-size: 12px !important;
+      font-weight: 650 !important;
+      transition: background .18s ease, color .18s ease !important;
+    }
+
+    #main-nav button:hover {
+      background: rgba(255,255,255,.10) !important;
+      color: #fff !important;
+    }
+
+    #main-nav button.bg-\[\#E11D48\] {
+      background: #f5e9d8 !important;
+      color: #304b40 !important;
+      box-shadow: 0 2px 6px rgba(0,0,0,.08) !important;
+    }
+
+    #nav-badge-count {
+      background: rgba(255,255,255,.15) !important;
+      color: #fff4e6 !important;
+    }
+
+    @media (max-width: 767px) {
+      header > div {
+        min-height: 72px;
+        padding: 11px 14px !important;
+      }
+      header > div > div:first-child > div:first-child {
+        padding: 5px !important;
+      }
+      #header-title { font-size: 1rem !important; }
+    }
+
+  
+    /* =========================================================
+       SIGNATURHEADER – affischkänsla, julgodis och karaktär
+       ========================================================= */
+    #site-header {
+      position: relative;
+      top: 0;
+      isolation: isolate;
+      overflow: hidden;
+      color: #fff8ed !important;
+      background:
+        radial-gradient(ellipse at 82% 48%, rgba(245,165,185,.18), transparent 25rem),
+        radial-gradient(ellipse at 12% 0%, rgba(246,214,140,.12), transparent 22rem),
+        linear-gradient(118deg, #6e1734 0%, #8e1e42 48%, #6d1836 100%) !important;
+      border: 0 !important;
+      box-shadow: 0 8px 26px rgba(75, 12, 32, .16) !important;
+    }
+
+    #site-header::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(255,244,226,.18);
+      border-radius: 17px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .holiday-header-art { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:-1; }
+    .holiday-spark, .holiday-snow { position:absolute; color:#f6d68c; opacity:.65; }
+    .holiday-spark { font-size:22px; }
+    .spark-one { top:19%; left:6%; font-size:17px; }
+    .spark-two { top:27%; left:45%; font-size:16px; }
+    .spark-three { top:17%; right:7%; font-size:26px; }
+    .spark-four { bottom:23%; right:38%; font-size:13px; }
+    .holiday-snow { color:#fff1e5; font-size:18px; opacity:.22; }
+    .snow-one { top:23%; right:24%; }
+    .snow-two { bottom:18%; left:31%; font-size:13px; }
+    .snow-three { top:58%; left:4%; }
+    .holiday-orbit {
+      position:absolute; width:440px; height:440px; border:1px solid rgba(255,240,220,.09);
+      border-radius:50%; right:-125px; top:-235px;
+    }
+
+    #site-header .holiday-hero {
+      position:relative; z-index:1; max-width:1120px !important;
+      padding:14px 22px 0 !important;
+    }
+    .holiday-topline {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:2px 2px 0;
+    }
+    .holiday-kicker {
+      color:#f6dca8; font-size:9px; font-weight:900; letter-spacing:.2em;
+    }
+    .kicker-star { color:#f3c86e; padding:0 4px; }
+    .holiday-edition {
+      color:rgba(255,246,233,.68); font-size:9px; font-weight:800; letter-spacing:.16em;
+    }
+    .holiday-main {
+      display:flex; align-items:center; justify-content:space-between;
+      min-height:178px; gap:20px; padding:10px 4px 12px;
+    }
+    .holiday-copy { position:relative; z-index:2; flex:1; min-width:0; }
+    .holiday-overline {
+      color:#f6d68c; font-size:10px; font-weight:900; letter-spacing:.24em;
+      margin-bottom:5px;
+    }
+    #site-header #header-title {
+      display:flex; align-items:baseline; flex-wrap:wrap; gap:0 9px;
+      color:#fff9ef !important; font-family:'Fredoka', sans-serif !important;
+      font-size:clamp(2.35rem, 5.3vw, 4.25rem) !important;
+      line-height:.98 !important; letter-spacing:-.065em !important;
+      font-weight:900 !important; text-shadow:0 3px 0 rgba(53,8,25,.13);
+    }
+    #site-header #header-title span { color:#f6d68c; font-style:italic; }
+    #site-header #header-title em {
+      color:#f5b5c5; font-size:.48em; font-style:normal; letter-spacing:.02em;
+      margin-left:3px;
+    }
+    .holiday-tagline {
+      margin-top:10px; color:rgba(255,246,235,.84);
+      font-size:clamp(12px, 1.5vw, 14px); letter-spacing:.015em;
+    }
+    .holiday-tagline strong { color:#ffe2a3; font-weight:800; }
+    .holiday-stats {
+      display:flex; align-items:center; gap:13px; margin-top:16px; flex-wrap:wrap;
+    }
+    .holiday-stat { display:flex; align-items:baseline; gap:5px; }
+    .holiday-stat strong {
+      color:#fff8eb; font-size:17px; line-height:1; font-weight:900;
+      font-variant-numeric:tabular-nums;
+    }
+    .holiday-stat span { color:rgba(255,244,231,.7); font-size:10px; font-weight:600; }
+    .holiday-stat-divider { width:1px; height:19px; background:rgba(255,244,231,.23); }
+    #site-header .holiday-sync {
+      display:inline-flex; align-items:center; padding:5px 9px;
+      color:#f9e9c8 !important; background:rgba(48,12,27,.28) !important;
+      border:1px solid rgba(255,244,231,.16) !important; border-radius:99px;
+      font-size:9px; font-weight:750;
+    }
+
+    .holiday-mascot {
+      width:210px; height:166px; flex:0 0 210px; position:relative;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .mascot-halo {
+      position:absolute; width:154px; height:154px; border-radius:50%;
+      background:radial-gradient(circle, rgba(255,224,177,.2), rgba(255,224,177,.02) 70%);
+      border:1px solid rgba(255,232,196,.16);
+    }
+    .hero-santa-img {
+      position:relative; z-index:1; display:block;
+      width:137px; height:174px; object-fit:contain;
+      filter:drop-shadow(0 10px 8px rgba(46,8,22,.24));
+    }
+    .mascot-ribbon {
+      position:absolute; z-index:2; bottom:9px; right:0;
+      padding:6px 11px; color:#64213a; background:#f6d68c;
+      border:1px solid rgba(255,248,229,.75); border-radius:4px;
+      font-size:8px; font-weight:1000; letter-spacing:.16em;
+      transform:rotate(-5deg); box-shadow:0 4px 10px rgba(44,8,22,.18);
+    }
+    .mascot-star { position:absolute; color:#f6d68c; z-index:2; }
+    .star-left { left:5px; top:28px; font-size:23px; }
+    .star-right { right:12px; top:16px; font-size:28px; }
+
+    #site-header #main-nav.holiday-nav {
+      display:flex !important; position:relative; z-index:3;
+      width:max-content; max-width:100%; gap:5px !important;
+      padding:7px 7px 0 !important; margin:0 auto;
+      background:transparent !important; border:0 !important;
+      border-radius:0 !important; box-shadow:none !important;
+      backdrop-filter:none !important;
+    }
+    #site-header .holiday-tab {
+      display:flex; align-items:center; justify-content:center; gap:7px;
+      min-height:39px; padding:8px 17px !important;
+      color:rgba(255,246,235,.78) !important; background:rgba(62,10,30,.18) !important;
+      border:1px solid rgba(255,242,224,.13) !important;
+      border-bottom:0 !important; border-radius:11px 11px 0 0 !important;
+      font-size:11px !important; font-weight:800 !important; letter-spacing:.015em;
+      box-shadow:none !important; transition:background .18s ease, color .18s ease !important;
+    }
+    #site-header .holiday-tab:hover {
+      color:#fff !important; background:rgba(255,255,255,.1) !important;
+    }
+    #site-header .holiday-tab.is-active,
+    #site-header .holiday-tab.bg-\[\#E11D48\] {
+      color:#672039 !important; background:#fff8f1 !important;
+      border-color:#fff8f1 !important; box-shadow:0 -2px 10px rgba(39,7,20,.08) !important;
+    }
+    .tab-icon { font-size:14px; color:#e7bd72; line-height:1; }
+    #site-header .holiday-tab.is-active .tab-icon { color:#b43c5c; }
+    .holiday-count {
+      display:inline-flex; align-items:center; justify-content:center;
+      min-width:18px; height:18px; padding:0 5px;
+      color:#672039 !important; background:#f6d68c !important;
+      border-radius:99px; font-size:9px; font-weight:900;
+    }
+
+    @media (max-width:767px) {
+      #site-header { position:relative; }
+      #site-header::before { inset:6px; border-radius:13px; }
+      #site-header .holiday-hero { padding:11px 14px 0 !important; }
+      .holiday-topline { align-items:flex-start; }
+      .holiday-kicker, .holiday-edition { font-size:8px; letter-spacing:.12em; }
+      .holiday-main { min-height:145px; padding:12px 0 10px; gap:0; }
+      #site-header #header-title { font-size:clamp(2rem, 8.5vw, 3rem) !important; gap:0 6px; }
+      .holiday-overline { font-size:8px; letter-spacing:.17em; }
+      .holiday-tagline { font-size:11px; margin-top:8px; }
+      .holiday-stats { gap:8px; margin-top:12px; }
+      .holiday-stat { display:block; }
+      .holiday-stat strong { display:block; font-size:15px; }
+      .holiday-stat span { display:block; font-size:8px; margin-top:3px; }
+      .holiday-stat-divider { height:25px; }
+      #site-header .holiday-sync { font-size:8px; padding:4px 7px; }
+      .holiday-mascot { width:105px; height:130px; flex-basis:105px; margin-right:-3px; }
+      .mascot-halo { width:102px; height:102px; }
+      .hero-santa-img { width:92px; height:123px; }
+      .star-left { left:-2px; top:20px; font-size:16px; }
+      .star-right { right:0; top:10px; font-size:19px; }
+      #site-header #main-nav.holiday-nav {
+        width:100%; justify-content:center; gap:4px !important; padding:5px 0 0 !important;
+      }
+      #site-header .holiday-tab {
+        flex:1; gap:5px; min-height:37px; padding:7px 6px !important;
+        font-size:10px !important;
+      }
+      .tab-icon { font-size:12px; }
+    }
+
+    @media (max-width:370px) {
+      .holiday-mascot { width:83px; flex-basis:83px; }
+      .hero-santa-img { width:80px; }
+      #site-header #header-title { font-size:1.9rem !important; }
+      .holiday-stats { gap:6px; }
+      #site-header .holiday-tab { font-size:9px !important; }
+    }
+
+
+    /* Ljus, lekfull skumfigur-header */
+    header#site-header {
+      background: linear-gradient(135deg, #fff6f8 0%, #fffdf7 52%, #f0f8ff 100%) !important;
+      color: #3d2c2e !important;
+      border-bottom: 1px solid #f0e6e9 !important;
+      box-shadow: 0 5px 22px rgba(104, 55, 70, .07) !important;
+      overflow: hidden;
+    }
+    #site-header::before, #site-header .holiday-header-art { display:none !important; }
+    #site-header > .hero-header-inner {
+      max-width: 1120px; min-height:0 !important; margin: 0 auto; padding: 3.2rem 1.5rem 1.5rem !important;
+      text-align:center; position:relative;
+    }
+    #site-header .hero-content { max-width:760px; margin:0 auto 1.8rem; }
+    #site-header .hero-badge {
+      display:inline-block; background:#ffe3ec; color:#c93b6b;
+      font-size:.78rem; font-weight:800; text-transform:uppercase;
+      letter-spacing:.08em; padding:.4rem 1rem; border-radius:999px; margin-bottom:1rem;
+    }
+    #site-header .hero-qr {
+      display:inline-grid;
+      width:64px;
+      height:64px;
+      place-items:center;
+      margin-bottom:1rem;
+      border:6px solid #fff;
+      border-radius:12px;
+      background:#fff;
+      box-shadow:0 8px 22px rgba(136,19,55,.12);
+      cursor:pointer;
+      transition:transform .18s ease;
+    }
+    #site-header .hero-qr:hover { transform:scale(1.05); }
+    #site-header .hero-qr img {
+      display:block;
+      width:52px;
+      height:52px;
+    }
+    .qr-dialog {
+      width:min(90vw, 480px);
+      max-width:calc(100vw - 2rem);
+      padding:1rem;
+      border:1px solid #efcfda;
+      border-radius:22px;
+      background:#fff;
+      box-shadow:0 24px 80px rgba(45, 5, 19, .3);
+    }
+    .qr-dialog::backdrop { background:rgba(30, 10, 18, .65); }
+    .qr-dialog-close {
+      display:block;
+      margin-left:auto;
+      padding:.25rem .6rem;
+      border-radius:999px;
+      color:#672039;
+      font-size:1.5rem;
+      line-height:1;
+    }
+    .qr-dialog img {
+      display:block;
+      width:min(72vw, 360px);
+      max-width:100%;
+      height:auto;
+      margin:.25rem auto .5rem;
+      image-rendering:pixelated;
+    }
+    #site-header #header-title {
+      display:block; color:#3d2c2e !important; font-family: 'Fredoka', sans-serif !important;
+      font-size:clamp(2.2rem,5vw,3.6rem) !important; font-weight:800 !important;
+      line-height:1.12 !important; letter-spacing:-.035em !important; text-shadow:none !important;
+      margin:0 0 .75rem;
+    }
+    #site-header .hero-subtitle {
+      max-width:680px; margin:0 auto 1.35rem; color:#6b5b5e;
+      font-size:clamp(1rem,2vw,1.125rem); line-height:1.6;
+    }
+    #site-header .hero-stats { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1rem; }
+    #site-header .hero-stat { display:flex; align-items:baseline; gap:.35rem; color:#795b63; font-size:.82rem; }
+    #site-header .hero-stat strong { color:#b83d68; font-size:1.1rem; font-weight:900; }
+    #site-header .holiday-sync { display:inline-flex; color:#8d5368 !important; background:#fff !important; border:1px solid #f0dce3 !important; border-radius:99px; padding:5px 9px; font-size:10px; }
+    #site-header .hero-button {
+      display:inline-block; background:#e86b99; color:white; text-decoration:none;
+      font-weight:700; padding:.78rem 1.7rem; border-radius:999px;
+      box-shadow:0 6px 18px rgba(232,107,153,.25); transition:transform .2s,background .2s;
+    }
+    #site-header .hero-button:hover { background:#d85284; transform:translateY(-2px); }
+    #site-header .character-row {
+      display:flex; justify-content:center; align-items:flex-end;
+      gap:clamp(.45rem,2.2vw,1.6rem); max-width:1000px; margin:0 auto;
+      padding:.5rem .25rem .25rem;
+    }
+    #site-header .character {
+      display:block; width:clamp(66px,11.5vw,132px); height:clamp(90px,15vw,160px);
+      object-fit:contain; filter:drop-shadow(0 9px 10px rgba(80,40,55,.10));
+      animation:skum-float 4s ease-in-out infinite; transition:transform .25s ease;
+    }
+    #site-header .character:nth-child(1) { animation-delay:0s; --rot:-5deg; }
+    #site-header .character:nth-child(2) { animation-delay:.5s; --rot:3deg; }
+    #site-header .character:nth-child(3) { animation-delay:1s; --rot:-2deg; }
+    #site-header .character:nth-child(4) { animation-delay:1.5s; --rot:4deg; }
+    #site-header .character:nth-child(5) { animation-delay:.8s; --rot:-3deg; }
+    #site-header .character:nth-child(6) { animation-delay:1.2s; --rot:5deg; }
+    #site-header .character:hover { animation-play-state:paused; transform:translateY(-9px) scale(1.07) rotate(0deg); }
+    @keyframes skum-float { 0%,100% { transform:translateY(0) rotate(var(--rot,0)); } 50% { transform:translateY(-8px) rotate(var(--rot,0)); } }
+    #site-header #main-nav.holiday-nav {
+      display:flex !important; justify-content:center; gap:7px !important; width:max-content; max-width:100%;
+      margin:1.2rem auto 0; padding:0 !important; background:transparent !important;
+      border:0 !important; box-shadow:none !important; backdrop-filter:none !important;
+    }
+    #site-header .holiday-tab {
+      display:flex; align-items:center; justify-content:center; gap:7px; min-height:40px;
+      padding:8px 17px !important; color:#8c5366 !important; background:rgba(255,255,255,.72) !important;
+      border:1px solid #f0dce3 !important; border-radius:13px 13px 0 0 !important;
+      font-size:11px !important; font-weight:800 !important; box-shadow:none !important;
+    }
+    #site-header .holiday-tab:hover { background:#fff !important; color:#bd426c !important; }
+    #site-header .holiday-tab.is-active { color:#9d3159 !important; background:#fff !important; border-color:#efcfda !important; border-bottom-color:#fff !important; }
+    #site-header .tab-icon { color:#e86b99; }
+    #site-header .holiday-count { background:#ffe3ec !important; color:#a8325e !important; }
+    @media(max-width:600px) {
+      #site-header > .hero-header-inner { padding:2.2rem 1rem 1rem !important; }
+      #site-header .hero-content { margin-bottom:1rem; }
+      #site-header .character-row { flex-wrap:wrap; gap:.35rem .65rem; }
+      #site-header .character { width:27%; height:clamp(82px,25vw,125px); }
+      #site-header #main-nav.holiday-nav { width:100%; gap:4px !important; margin-top:1rem; }
+      #site-header .holiday-tab { flex:1; padding:7px 5px !important; font-size:10px !important; }
+      #site-header .hero-stats { gap:.6rem; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #site-header .character { animation:none; transition:none; }
+    }
+
+    .share-qr-wrap {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: .75rem 1rem 0;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .share-qr-section {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      max-width: 100%;
+      margin: 0;
+      padding: .65rem .8rem;
+      border: 1px solid rgba(136, 19, 55, .14);
+      border-radius: 16px;
+      background: linear-gradient(120deg, #fff, #fff8fa);
+      box-shadow: var(--card-shadow);
+    }
+
+    .share-qr-copy h2 {
+      margin: 0 0 .25rem;
+      color: var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+    }
+
+    .share-qr-copy p {
+      margin: 0 0 .35rem;
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.5;
+    }
+
+    .share-qr-link {
+      color: #881337;
+      font-size: .72rem;
+      overflow-wrap: anywhere;
+    }
+
+    .share-qr-image {
+      display: block;
+      width: 104px;
+      height: 104px;
+      flex: 0 0 104px;
+      padding: 4px;
+      border: 1px solid rgba(136, 19, 55, .14);
+      border-radius: 11px;
+      background: #fff;
+      image-rendering: pixelated;
+    }
+
+    @media (max-width: 640px) {
+      .share-qr-wrap { padding: .6rem .75rem 0; }
+      .share-qr-section { width: 100%; gap: .6rem; padding: .55rem .65rem; }
+      .share-qr-copy { min-width: 0; }
+      .share-qr-copy h2 { font-size: .9rem; }
+      .share-qr-copy p { font-size: .72rem; }
+      .share-qr-image { width: 80px; height: 80px; flex-basis: 80px; }
+    }
+
+  </style>
+</head>
+<body class="pb-24 selection:bg-rose-200">
+
+  <!-- =====================================================================
+       TOP HEADER & NAVIGATION
+       ===================================================================== -->
+  <header id="site-header" class="relative z-30">
+    <div class="hero-header-inner">
+      <div class="hero-content">
+        <button class="hero-qr" type="button" onclick="document.getElementById('qr-dialog').showModal()" aria-label="Visa större QR-kod" aria-haspopup="dialog">
+          <img src="images/skumtomte-qr.png" alt="" width="52" height="52">
+        </button>
+        <h1 id="header-title">Skumtomtetestet 2026</h1>
+        <p id="header-subtitle" class="hero-subtitle">Det stora skumtomtetestet Ge 1–5 skumtomtar till varje smak.</p>
+        <div class="hero-stats">
+          <span class="hero-stat"><strong id="vote-count-label">0</strong> personer har röstat</span>
+          <span class="hero-stat"><strong id="flavor-count-label">6</strong> smaker att testa</span>
+          <span id="sync-status-badge" class="holiday-sync">⏳ Ansluter...</span>
+        </div>
+      </div>
+
+      <div class="character-row" aria-label="Årets sex skumtomtesmaker">
+        <img src="images/skum-blabar.png" alt="Skumtomte blåbär" class="character">
+        <img src="images/skum-fudge.png" alt="Skumtomte fudge" class="character">
+        <img src="images/skum-original.png" alt="Skumtomte original" class="character">
+        <img src="images/skum-vanilj.png" alt="Skumtomte vanilj" class="character">
+        <img src="images/skum-polka.png" alt="Skumtomte polka" class="character">
+        <img src="images/skum-apelsin.png" alt="Skumtomte apelsin" class="character">
+      </div>
+
+      <nav id="main-nav" class="holiday-nav" aria-label="Huvudmeny">
+        <button id="tab-btn-vote" type="button" onclick="switchTab('vote')" class="holiday-tab is-active">
+          <span class="tab-icon">🎅🏻</span> Rösta
+        </button>
+        <button id="tab-btn-results" type="button" onclick="switchTab('results')" class="holiday-tab">
+          <span class="tab-icon">📊</span> Resultat
+          <span id="nav-badge-count" class="holiday-count">0</span>
+        </button>
+        <button id="tab-btn-admin" type="button" onclick="switchTab('admin')" class="holiday-tab">
+          <span class="tab-icon">⚙️</span> Inställningar
+        </button>
+      </nav>
+    </div>
+  </header>
+  <dialog id="qr-dialog" class="qr-dialog" aria-label="Stor QR-kod för skumtomtetestet" onclick="if (event.target === this) this.close()">
+    <button class="qr-dialog-close" type="button" onclick="this.closest('dialog').close()" aria-label="Stäng QR-kod">×</button>
+    <img src="images/skumtomte-qr.png" alt="QR-kod för skumtomtetestet">
+  </dialog>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+       ===================================================================== -->
+  <main class="max-w-5xl mx-auto px-4 pt-6">
+
+    <!-- -------------------------------------------------------------------
+         VIEW 1: STUDENT VOTING ("Rösta")
+         ------------------------------------------------------------------- -->
+    <section id="view-vote" class="space-y-6">
+
+      <!-- Confirmation Banner after voting -->
+<div id="vote-success-banner" class="hidden bg-emerald-100 text-emerald-950 rounded-2xl p-5 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-2 border-emerald-400">
+  <div>
+    <h2 id="vote-success-heading" class="font-extrabold text-lg text-emerald-950">✅ Tack för dina röster!</h2>
+    <p id="vote-sync-message" class="text-sm mt-1"></p>
+  </div>
+</div>
+      <!-- 6 Skumtomte Flavor Cards -->
+      <div id="flavors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Validation Message -->
+      <div id="vote-error-box" class="hidden bg-red-50 border border-red-300 text-red-900 px-4 py-3 rounded-2xl text-sm font-bold">
+        ⚠️ Ge poäng (1–5 skumtomtar) till minst en smak innan du skickar in!
+      </div>
+
+      <!-- Sticky Submit Bar -->
+      <div class="sticky bottom-3 z-20 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-xl border border-rose-900/15 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-sm font-bold text-[#4C1D29]">
+          Du har poängsatt <span id="rated-progress" class="text-[#E11D48] font-extrabold">0 av 6</span> skumtomtar
+        </div>
+        <button id="submit-vote-btn" type="button" onclick="submitVotes()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#BE123C] hover:bg-[#9F1239] active:scale-[0.99] text-white font-extrabold text-base shadow-lg transition-all">
+          📩 Skicka in mina poäng!
+        </button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         VIEW 2: LIVE RESULTS ("Resultat")
+         ------------------------------------------------------------------- -->
+    <section id="view-results" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-rose-900/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div>
+            <h2 class="font-extrabold text-lg text-[#2B1218]">Resultat</h2>
+            <p class="text-xs text-[#6B3B47]">Uppdateras automatiskt i takt med att poäng skickas in</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggle-hide-btn" type="button" onclick="toggleHideResults()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200">
+            🙈 Dölj resultat (Spänningsläge)
+          </button>
+          <button id="toggle-winner-btn" type="button" onclick="toggleWinnerBanner()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#BE123C] hover:bg-[#9F1239] text-white shadow-sm">
+            🏆 Kora vinnaren!
+          </button>
+          <button type="button" onclick="exportResultsCsv()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#881337] hover:bg-[#6E0F2C] text-white shadow-sm">
+            📥 Ladda ner CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Hidden Suspense Screen -->
+      <div id="results-hidden-box" class="hidden bg-[#881337] text-rose-50 rounded-3xl p-10 text-center shadow-xl border-4 border-[#F43F5E] space-y-4">
+        <div class="text-5xl">🙈</div>
+        <h3 class="text-2xl sm:text-3xl font-extrabold">Resultatet är dolt medan röstning pågår!</h3>
+        <p class="text-rose-100 max-w-md mx-auto text-sm sm:text-base">
+          Hittills har <strong id="hidden-vote-count">0</strong> personer skickat in sina poäng. Klicka på <strong>"Visa staplar nu"</strong> när alla har smakat färdigt!
+        </p>
+      </div>
+
+      <!-- Winner Banner -->
+      <div id="winner-banner" class="hidden bg-gradient-to-r from-[#881337] via-[#E11D48] to-[#881337] text-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-amber-300"></div>
+
+      <!-- Leaderboard List -->
+      <div id="leaderboard-list" class="space-y-3.5"></div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         VIEW 3: TEACHER ADMIN ("Lärarläge")
+         ------------------------------------------------------------------- -->
+    <section id="view-admin" class="hidden space-y-6 pb-12">
+      <div id="admin-toast" class="hidden bg-emerald-800 text-white px-5 py-3.5 rounded-2xl shadow-lg font-bold text-sm"></div>
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-rose-900/10 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-lg text-[#2B1218]">Inställningar</h2>
+            <p class="text-xs text-[#6B3B47]">Röster och inställningar synkas via Supabase.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="import-legacy-votes-btn" type="button" onclick="importLegacyVotes()" class="hidden px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-extrabold border border-amber-200">
+              📤 Importera lokala röster
+            </button>
+            <button type="button" onclick="resetVotes()" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-800 text-xs font-extrabold border border-red-200">
+              🔄 Nollställ alla röster
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-end gap-3 rounded-xl bg-rose-50 p-4">
+          <div id="admin-login-fields" class="flex flex-1 flex-wrap items-end gap-3">
+            <div class="min-w-[180px] flex-1">
+              <label for="admin-email-input" class="block text-xs font-bold text-[#881337] mb-1">Admin-e-post</label>
+              <input id="admin-email-input" type="email" autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl border border-rose-900/20 bg-white text-sm" />
+            </div>
+            <div class="min-w-[180px] flex-1">
+              <label for="admin-password-input" class="block text-xs font-bold text-[#881337] mb-1">Lösenord</label>
+              <input id="admin-password-input" type="password" autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-rose-900/20 bg-white text-sm" />
+            </div>
+            <button type="button" onclick="adminLogin()" class="px-4 py-2.5 rounded-xl bg-[#881337] text-white text-sm font-bold">Logga in</button>
+          </div>
+          <div id="admin-session-controls" class="hidden flex-1 items-center justify-between gap-3">
+            <span id="admin-session-status" class="text-sm font-bold text-[#6B3B47]"></span>
+            <button type="button" onclick="adminLogout()" class="px-4 py-2.5 rounded-xl border border-rose-900/20 text-sm font-bold">Logga ut</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-[#881337] mb-1">Rubrik på omröstningen</label>
+            <input id="admin-title-input" type="text" value="Skumtomtetestet 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-rose-900/20 bg-[#FFF6F7] text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#881337] mb-1">Instruktion:</label>
+            <input id="admin-subtitle-input" type="text" value="Det stora skumtomtetestet! Ge 1–5 skumtomtar till varje smak." class="w-full px-3.5 py-2.5 rounded-xl border border-rose-900/20 bg-[#FFF6F7] text-sm" />
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="saveAdminSettings()" class="px-6 py-3 rounded-xl bg-[#881337] hover:bg-[#6E0F2C] text-white font-extrabold text-sm shadow">
+            💾 Spara inställningar
+          </button>
+        </div>
+      </div>
+
+      <!-- Preview of all 6 flavors -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-rose-900/10 space-y-3">
+        <h3 class="font-extrabold text-base text-[#2B1218]">Förinställda skumtomtar (i vald ordning)</h3>
+        <div id="admin-flavors-preview" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. PRESET SKUMTOMTE FLAVORS & APP STATE
+    // =========================================================================
+    const FLAVORS = [
+      {
+        id: 'skum-1',
+        order: 1,
+        name: 'Original',
+        subtitle: 'Klassisk skumtomte med smak av jordgubb',
+        theme: 'original',
+        imageFile: 'images/skum-original.png'
+      },
+      {
+        id: 'skum-2',
+        order: 2,
+        name: 'Apelsin',
+        subtitle: 'Skumnisse med smak av fruktig apelsin',
+        theme: 'apelsin',
+        imageFile: 'images/skum-apelsin.png'
+      },
+      {
+        id: 'skum-3',
+        order: 3,
+        name: 'Polka',
+        subtitle: 'Skumtomte med smak av mintig polkagris',
+        theme: 'polka',
+        imageFile: 'images/skum-polka.png'
+      },
+      {
+        id: 'skum-4',
+        order: 4,
+        name: 'Vanilla Fudge',
+        subtitle: 'Skumomte med smak av len vanilj och krämig fudge',
+        theme: 'fudge',
+        imageFile: 'images/skum-fudge.png'
+      },
+      {
+        id: 'skum-5',
+        order: 5,
+        name: 'Vanilj',
+        subtitle: 'Skumrenen Rudolf med smak av fyllig vanilj',
+        theme: 'vanilj',
+        imageFile: 'images/skum-vanilj.png'
+      },
+      {
+        id: 'skum-6',
+        order: 6,
+        name: 'Blåbär',
+        subtitle: 'Skumtomtemor med smak av frisk blåbär',
+        theme: 'blabar',
+        imageFile: 'images/skum-blabar.png'
+      }
+    ];
+
+    const state = {
+      activeTab: 'vote',
+      title: 'Skumtomtetestet 2026',
+      subtitle: 'Det stora skumtomtetestet! Ge 1–5 skumtomtar till varje smak.',
+      hideResults: false,
+      winnerRevealed: false,
+      myRatings: {},
+      hasSubmitted: false,
+      myVoteId: 'skum-voter-' + Math.random().toString(36).slice(2, 10),
+      votes: [],
+      pendingCloudMessages: []
+    };
+
+    // =========================================================================
+    // 2. SUPABASE REST SYNC
+    // =========================================================================
+    const SUPABASE_URL = 'https://jkuzgybmimawlhozkhko.supabase.co';
+    const SUPABASE_PUBLIC_KEY = 'sb_publishable_GBu2zMiSegJxBDdDOEWOjA_iKMUr6-R';
+    const ADMIN_SESSION_KEY = 'skumtomte_supabase_admin_session';
+    const LEGACY_VOTES_KEY = 'skumtomte_legacy_local_votes';
+    let cloudFetchInProgress = false;
+    let cloudDataLoaded = false;
+    let cloudFlushPromise = null;
+
+    function updateSyncBadge(status, text) {
+      const badge = document.getElementById('sync-status-badge');
+      if (!badge) return;
+      badge.textContent = text;
+      badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold ';
+      if (status === 'ok') {
+        badge.className += 'bg-rose-950/70 text-emerald-200';
+      } else if (status === 'warn') {
+        badge.className += 'bg-amber-900/80 text-amber-200';
+      } else {
+        badge.className += 'bg-rose-950/70 text-amber-200';
+      }
+    }
+
+    function loadAdminSession() {
+      try {
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || 'null');
+        return session && session.access_token ? session : null;
+      } catch (err) {
+        console.warn('Kunde inte läsa Supabase-sessionen:', err);
+        return null;
+      }
+    }
+
+    function saveAdminSession(session) {
+      localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(session));
+      updateAdminAuthUi(session);
+    }
+
+    async function getAdminSession() {
+      let session = loadAdminSession();
+      if (!session) throw new Error('Logga in med ett Supabase-admin konto först.');
+      if (session.expires_at > Date.now() + 30000) return session;
+
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_PUBLIC_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ refresh_token: session.refresh_token })
+      });
+      if (!res.ok) {
+        localStorage.removeItem(ADMIN_SESSION_KEY);
+        updateAdminAuthUi(null);
+        throw new Error('Admin-sessionen har gått ut. Logga in igen.');
+      }
+
+      const refreshed = await res.json();
+      session = {
+        ...refreshed,
+        expires_at: Date.now() + refreshed.expires_in * 1000,
+        user: refreshed.user || session.user
+      };
+      saveAdminSession(session);
+      return session;
+    }
+
+    async function supabaseRequest(path, { method = 'GET', body, admin = false, prefer } = {}) {
+      const headers = { apikey: SUPABASE_PUBLIC_KEY };
+      if (body !== undefined) headers['Content-Type'] = 'application/json';
+      if (prefer) headers.Prefer = prefer;
+      if (admin) {
+        const session = await getAdminSession();
+        headers.Authorization = `Bearer ${session.access_token}`;
+      }
+
+      const res = await fetch(`${SUPABASE_URL}${path}`, {
+        method,
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body),
+        cache: 'no-store'
+      });
+      if (!res.ok) {
+        const detail = await res.text();
+        throw new Error(`Supabase svarade ${res.status}: ${detail || res.statusText}`);
+      }
+      return res;
+    }
+
+    async function pushVoteToCloud(votePayload) {
+      try {
+        await supabaseRequest('/rest/v1/votes?on_conflict=voter_id', {
+          method: 'POST',
+          body: {
+            voter_id: votePayload.voterId,
+            voter_name: votePayload.voterName,
+            ratings: votePayload.ratings,
+            ts: votePayload.ts
+          },
+          prefer: 'resolution=merge-duplicates,return=minimal'
+        });
+        updateSyncBadge('ok', '🟢 Synkad');
+        return true;
+      } catch (err) {
+        console.warn('Kunde inte spara rösten i Supabase:', err);
+        updateSyncBadge('warn', '🟡 Ej synkad');
+        return false;
+      }
+    }
+
+    async function pushAdminMessageToCloud(message) {
+      try {
+        if (message.type === 'RESET') {
+          await supabaseRequest('/rest/v1/votes?voter_id=not.is.null', {
+            method: 'DELETE',
+            admin: true,
+            prefer: 'return=minimal'
+          });
+        } else if (message.type === 'SETTINGS') {
+          await supabaseRequest('/rest/v1/settings?on_conflict=id', {
+            method: 'POST',
+            admin: true,
+            body: {
+              id: 1,
+              title: message.title,
+              subtitle: message.subtitle,
+              updated_at: new Date(message.ts).toISOString()
+            },
+            prefer: 'resolution=merge-duplicates,return=minimal'
+          });
+        } else {
+          throw new Error(`Okänd synkhändelse: ${message.type}`);
+        }
+        return true;
+      } catch (err) {
+        console.warn('Kunde inte spara adminändringen i Supabase:', err);
+        return false;
+      }
+    }
+
+    async function flushPendingCloudMessages() {
+      if (cloudFlushPromise) return cloudFlushPromise;
+
+      cloudFlushPromise = (async () => {
+        while (state.pendingCloudMessages.length > 0) {
+          const message = state.pendingCloudMessages[0];
+          const synced = message.type === 'VOTE'
+            ? await pushVoteToCloud(message)
+            : await pushAdminMessageToCloud(message);
+          if (!synced) return false;
+          state.pendingCloudMessages.shift();
+          saveLocalState();
+        }
+        return true;
+      })();
+
+      try {
+        return await cloudFlushPromise;
+      } finally {
+        cloudFlushPromise = null;
+      }
+    }
+
+    async function fetchVotesFromCloud() {
+      if (document.hidden || cloudFetchInProgress) return;
+      cloudFetchInProgress = true;
+      let pendingMessagesSynced = false;
+      try {
+        pendingMessagesSynced = await flushPendingCloudMessages();
+      } catch (err) {
+        console.warn('Kunde inte tömma väntande Supabase-meddelanden:', err);
+      }
+
+      try {
+        const [votesRes, settingsRes] = await Promise.all([
+          supabaseRequest('/rest/v1/votes?select=voter_id,voter_name,ratings,ts&order=ts.asc'),
+          supabaseRequest('/rest/v1/settings?id=eq.1&select=title,subtitle&limit=1')
+        ]);
+        const [votes, settings] = await Promise.all([votesRes.json(), settingsRes.json()]);
+
+        const voteMap = new Map(votes.map((vote) => [vote.voter_id, {
+          type: 'VOTE',
+          voterId: vote.voter_id,
+          voterName: vote.voter_name,
+          ratings: vote.ratings,
+          ts: vote.ts
+        }]));
+        for (const message of state.pendingCloudMessages) {
+          if (message.type === 'RESET') {
+            voteMap.clear();
+          } else if (message.type === 'VOTE') {
+            voteMap.set(message.voterId, message);
+          }
+        }
+        state.votes = Array.from(voteMap.values());
+
+        const queuedSettings = state.pendingCloudMessages.filter(
+          (message) => message.type === 'SETTINGS'
+        );
+        const pendingSettings = queuedSettings[queuedSettings.length - 1];
+        const cloudSettings = settings[0];
+        if (pendingSettings || cloudSettings) {
+          state.title = pendingSettings?.title || cloudSettings?.title || state.title;
+          state.subtitle = pendingSettings?.subtitle || cloudSettings?.subtitle || state.subtitle;
+          const titleInput = document.getElementById('admin-title-input');
+          const subtitleInput = document.getElementById('admin-subtitle-input');
+          if (document.activeElement !== titleInput) titleInput.value = state.title;
+          if (document.activeElement !== subtitleInput) subtitleInput.value = state.subtitle;
+        }
+        saveLocalState();
+        cloudDataLoaded = true;
+        updateAdminAuthUi();
+        updateSyncBadge(
+          pendingMessagesSynced ? 'ok' : 'warn',
+          pendingMessagesSynced ? '🟢 Synkad' : '🟡 Väntar på synk'
+        );
+        renderAll();
+      } catch (err) {
+        console.warn('Kunde inte läsa data från Supabase:', err);
+        updateSyncBadge('warn', '🟡 Supabase-synkfel');
+      } finally {
+        cloudFetchInProgress = false;
+      }
+    }
+
+    // =========================================================================
+    // 3. LOCAL STORAGE PERSISTENCE
+    // =========================================================================
+    function saveLocalState() {
+      try {
+        localStorage.setItem(
+          'skumtomte_2026_state',
+          JSON.stringify({
+            title: state.title,
+            subtitle: state.subtitle,
+            myRatings: state.myRatings,
+            hasSubmitted: state.hasSubmitted,
+            myVoteId: state.myVoteId,
+            votes: state.votes,
+            pendingCloudMessages: state.pendingCloudMessages
+          })
+        );
+      } catch (_) {}
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem('skumtomte_2026_state');
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved.title) state.title = saved.title;
+        if (saved.subtitle) state.subtitle = saved.subtitle;
+        if (saved.myRatings) state.myRatings = saved.myRatings;
+        if (typeof saved.hasSubmitted === 'boolean') state.hasSubmitted = saved.hasSubmitted;
+        if (saved.myVoteId) state.myVoteId = saved.myVoteId;
+        if (Array.isArray(saved.votes)) {
+          state.votes = saved.votes;
+          if (saved.votes.length && !localStorage.getItem(LEGACY_VOTES_KEY)) {
+            localStorage.setItem(LEGACY_VOTES_KEY, JSON.stringify(saved.votes));
+          }
+        }
+        if (Array.isArray(saved.pendingCloudMessages)) state.pendingCloudMessages = saved.pendingCloudMessages;
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // 4. SVG ILLUSTRATIONS FOR ALL 6 SKUMTOMTE FLAVORS (Classic Juleskum Shape)
+    // =========================================================================
+    function buildClassicJuleskumShape(uid, fillColor, strokeColor, faceFill, isPolka) {
+      const bodyFill = isPolka ? `url(#polka-santa-${uid})` : fillColor;
+      return `
+        ${
+          isPolka
+            ? `<defs>
+                <pattern id="polka-santa-${uid}" width="18" height="18" patternTransform="rotate(28)" patternUnits="userSpaceOnUse">
+                  <rect width="18" height="18" fill="#FFFDF9" />
+                  <rect width="8" height="18" fill="#F43F5E" />
+                </pattern>
+              </defs>`
+            : ''
+        }
+        <!-- Yttre silhuett av klassisk Juleskum-tomte -->
+        <path
+          d="M46 10
+             C56 8, 72 18, 82 38
+             C90 54, 94 68, 96 86
+             C100 104, 101 122, 93 134
+             C90 139, 89 148, 89 160
+             C89 175, 83 185, 67 187
+             C56 188, 51 182, 49 176
+             C40 179, 29 176, 27 163
+             C26 153, 27 143, 23 132
+             C17 116, 17 94, 24 76
+             C22 62, 26 48, 34 34
+             C40 22, 39 11, 46 10 Z"
+          fill="${bodyFill}"
+          stroke="${strokeColor}"
+          stroke-width="3.2"
+          stroke-linejoin="round"
+        />
+
+        <!-- Inre skugga under luvan -->
+        <path
+          d="M35 54 C46 48, 72 48, 81 58 C78 54, 44 54, 37 64 Z"
+          fill="${strokeColor}"
+          opacity="0.35"
+        />
+
+        <!-- Vitt ansikte & böljande tomteskägg -->
+        <path
+          d="M37 56
+             C47 51, 71 51, 79 59
+             C84 70, 83 94, 76 110
+             C71 118, 65 121, 59 119
+             C54 123, 47 121, 43 115
+             C36 105, 34 74, 37 56 Z"
+          fill="${faceFill}"
+        />
+
+        <!-- Liten vit skumfläck vid vänster axel (karaktäristisk detalj) -->
+        <path
+          d="M24 96 C29 92, 35 95, 36 103 C32 108, 25 106, 24 96 Z"
+          fill="${faceFill}"
+        />
+
+        <!-- Ögonbryn -->
+        <path d="M42 66 Q48 63 54 66" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
+        <path d="M63 66 Q69 63 75 66" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
+
+        <!-- Slutna snälla ögon -->
+        <path d="M43 72 Q49 76 54 72" stroke="${strokeColor}" stroke-width="2.6" stroke-linecap="round" fill="none" />
+        <path d="M63 72 Q69 76 74 72" stroke="${strokeColor}" stroke-width="2.6" stroke-linecap="round" fill="none" />
+
+        <!-- Stor mjuk tomtenäsa -->
+        <path
+          d="M55 76 C50 78, 49 86, 55 89 C61 91, 67 87, 66 81 C65 77, 60 75, 55 76 Z"
+          fill="${faceFill}"
+          stroke="${strokeColor}"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+        />
+
+        <!-- Mustasch & leende mun -->
+        <path d="M39 87 Q46 91 52 88" stroke="${strokeColor}" stroke-width="2.1" stroke-linecap="round" fill="none" />
+        <path d="M65 88 Q72 91 79 87" stroke="${strokeColor}" stroke-width="2.1" stroke-linecap="round" fill="none" />
+        <path d="M53 98 Q58 102 64 98" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <path d="M52 94 Q49 98 47 101" stroke="${strokeColor}" stroke-width="1.9" stroke-linecap="round" fill="none" />
+        <path d="M64 94 Q67 98 69 101" stroke="${strokeColor}" stroke-width="1.9" stroke-linecap="round" fill="none" />
+
+        <!-- Skäggets mjuka vågor -->
+        <path d="M45 103 Q43 111 45 117" stroke="${strokeColor}" stroke-width="1.9" stroke-linecap="round" fill="none" />
+        <path d="M53 105 Q52 113 54 120" stroke="${strokeColor}" stroke-width="1.9" stroke-linecap="round" fill="none" />
+        <path d="M62 105 Q63 113 61 120" stroke="${strokeColor}" stroke-width="1.9" stroke-linecap="round" fill="none" />
+        <path d="M70 102 Q72 109 70 115" stroke="${strokeColor}" stroke-width="1.9" stroke-linecap="round" fill="none" />
+
+        <!-- Vänster och höger arm + vantar -->
+        <path d="M34 86 C32 102, 34 116, 40 124" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <path d="M23 122 C28 126, 35 126, 39 123" stroke="${strokeColor}" stroke-width="2.3" stroke-linecap="round" fill="none" />
+        <path d="M82 88 C84 104, 81 116, 75 123" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <path d="M72 122 C77 127, 86 127, 92 122" stroke="${strokeColor}" stroke-width="2.3" stroke-linecap="round" fill="none" />
+
+        <!-- Rockens veck & stövlar längst ner -->
+        <path d="M46 122 C44 134, 48 144, 56 148" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
+        <path d="M74 120 C70 134, 62 146, 52 152" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" fill="none" />
+        <path d="M27 146 C42 153, 66 154, 88 147" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <path d="M34 162 Q43 165 51 163" stroke="${strokeColor}" stroke-width="2.1" stroke-linecap="round" fill="none" />
+        <path d="M60 166 Q71 169 81 166" stroke="${strokeColor}" stroke-width="2.1" stroke-linecap="round" fill="none" />
+      `;
+    }
+
+    function getSkumtomteCardSvg(theme, number) {
+      const configs = {
+        original: {
+          bgStart: '#FFF5F7',
+          bgEnd: '#FFE4EC',
+          santaFill: '#F9B4C9',
+          santaStroke: '#E37497',
+          faceFill: '#FFFDF9',
+          accent: '#BE185D',
+          label: 'ORIGINAL'
+        },
+        apelsin: {
+          bgStart: '#FFF7ED',
+          bgEnd: '#FFEDD5',
+          santaFill: '#FDBA74',
+          santaStroke: '#EA580C',
+          faceFill: '#FFFDF9',
+          accent: '#C2410C',
+          label: 'APELSIN'
+        },
+        polka: {
+          bgStart: '#FFF1F2',
+          bgEnd: '#FFE4E6',
+          santaFill: '#FDA4AF',
+          santaStroke: '#E11D48',
+          faceFill: '#FFFDF9',
+          accent: '#BE123C',
+          label: 'POLKA'
+        },
+        fudge: {
+          bgStart: '#FEFCE8',
+          bgEnd: '#FEF3C7',
+          santaFill: '#E6B88A',
+          santaStroke: '#B45309',
+          faceFill: '#FFFDF7',
+          accent: '#92400E',
+          label: 'VANILLA FUDGE'
+        },
+        vanilj: {
+          bgStart: '#FEFCE8',
+          bgEnd: '#FEF9C3',
+          santaFill: '#FDE68A',
+          santaStroke: '#CA8A04',
+          faceFill: '#FFFFFA',
+          accent: '#854D0E',
+          label: 'VANILJ'
+        },
+        blabar: {
+          bgStart: '#EEF2FF',
+          bgEnd: '#E0E7FF',
+          santaFill: '#A5B4FC',
+          santaStroke: '#4338CA',
+          faceFill: '#FFFDF9',
+          accent: '#3730A3',
+          label: 'BLÅBÄR'
+        }
+      };
+
+      const c = configs[theme] || configs.original;
+      const isPolka = theme === 'polka';
+
+      return `
+        <svg viewBox="0 0 360 220" class="w-full h-full">
+          <defs>
+            <linearGradient id="bg-grad-${number}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c.bgStart}" />
+              <stop offset="100%" stop-color="${c.bgEnd}" />
+            </linearGradient>
+          </defs>
+
+          <!-- Mjuk bakgrund -->
+          <rect x="8" y="8" width="344" height="204" rx="22" fill="url(#bg-grad-${number})" />
+
+          <!-- Smaketikett uppe till vänster -->
+          <rect x="22" y="20" width="128" height="24" rx="12" fill="#FFFFFF" opacity="0.92" />
+          <text x="86" y="36" text-anchor="middle" fill="${c.accent}" font-size="11" font-weight="900" letter-spacing="1">${c.label}</text>
+
+          <!-- Huvudskumtomte i mitten -->
+          <g transform="translate(122, 12) scale(0.98)">
+            ${buildClassicJuleskumShape('main-' + number, c.santaFill, c.santaStroke, c.faceFill, isPolka)}
+          </g>
+
+          <!-- Liten extra skumtomte bredvid -->
+          <g transform="translate(232, 76) scale(0.62)">
+            ${buildClassicJuleskumShape('mini-' + number, c.santaFill, c.santaStroke, c.faceFill, isPolka)}
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderFlavorVisual(flavor, extraClass = 'w-full h-full object-contain') {
+      const svgFallback = getSkumtomteCardSvg(flavor.theme, flavor.order);
+      if (!flavor.imageFile) return svgFallback;
+      return `
+        <img
+          src="${flavor.imageFile}"
+          alt="${flavor.name}"
+          class="${extraClass}"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <div style="display:none;" class="w-full h-full">${svgFallback}</div>
+      `;
+    }
+
+    function getSkumtomteRatingIconHtml(filled) {
+      return `<img src="images/skum-original.png" alt="" class="w-8 h-8 sm:w-9 sm:h-9 object-contain ${filled ? '' : 'grayscale opacity-40'}">`;
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & USER ACTIONS
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+
+      ['vote', 'results', 'admin'].forEach((t) => {
+        const viewEl = document.getElementById('view-' + t);
+        const btnEl = document.getElementById('tab-btn-' + t);
+        if (viewEl) viewEl.classList.toggle('hidden', t !== tab);
+        if (btnEl) {
+          btnEl.className = 'holiday-tab' + (t === tab ? ' is-active' : '');
+        }
+      });
+
+      renderAll();
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function selectRating(flavorId, score) {
+      state.myRatings[flavorId] = score;
+      document.getElementById('vote-error-box').classList.add('hidden');
+      saveLocalState();
+      renderVotingCards();
+    }
+
+    async function submitVotes() {
+  const ratedCount = FLAVORS.filter((f) => state.myRatings[f.id] >= 1).length;
+  if (ratedCount === 0) {
+    document.getElementById('vote-error-box').classList.remove('hidden');
+    return;
+  }
+
+  const btn = document.getElementById('submit-vote-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Skickar in...';
+
+  const nameInput = document.getElementById('student-name-input');
+  const nameVal = nameInput ? nameInput.value.trim() : '';
+  const votePayload = {
+    type: 'VOTE',
+    voterId: state.myVoteId,
+    voterName: nameVal || 'Anonym elev',
+    ratings: { ...state.myRatings },
+    ts: Date.now()
+  };
+
+  const idx = state.votes.findIndex((v) => v.voterId === state.myVoteId);
+  if (idx >= 0) state.votes[idx] = votePayload;
+  else state.votes.push(votePayload);
+
+  state.hasSubmitted = true;
+  state.pendingCloudMessages = state.pendingCloudMessages.filter(
+    (message) => message.type !== 'VOTE' || message.voterId !== votePayload.voterId
+  );
+  state.pendingCloudMessages.push(votePayload);
+  saveLocalState();
+
+  const synced = await flushPendingCloudMessages();
+  await fetchVotesFromCloud();
+
+  btn.disabled = false;
+  btn.textContent = '🎅 Uppdatera mina poäng';
+
+  const banner = document.getElementById('vote-success-banner');
+  const heading = document.getElementById('vote-success-heading');
+  const syncMessage = document.getElementById('vote-sync-message');
+  heading.textContent = `✅ Tack för dina röster${nameVal ? ', ' + nameVal : ''}!`;
+  syncMessage.textContent = synced
+    ? 'Dina poäng har synkats.'
+    : 'Poängen är sparade lokalt och väntar på synk när anslutningen återkommer.';
+  banner.classList.remove('hidden');
+
+  renderAll();
+}
+
+    function toggleHideResults() {
+      state.hideResults = !state.hideResults;
+      renderResults();
+    }
+
+    function toggleWinnerBanner() {
+      if (state.hideResults) {
+        state.hideResults = false;
+        state.winnerRevealed = true;
+      } else {
+        state.winnerRevealed = !state.winnerRevealed;
+      }
+      renderResults();
+    }
+
+    function updateAdminAuthUi(session = loadAdminSession()) {
+      const loginFields = document.getElementById('admin-login-fields');
+      const sessionControls = document.getElementById('admin-session-controls');
+      const sessionStatus = document.getElementById('admin-session-status');
+      if (!loginFields || !sessionControls || !sessionStatus) return;
+      const isLoggedIn = Boolean(session);
+      const importButton = document.getElementById('import-legacy-votes-btn');
+      loginFields.classList.toggle('hidden', isLoggedIn);
+      sessionControls.classList.toggle('hidden', !isLoggedIn);
+      sessionControls.classList.toggle('flex', isLoggedIn);
+      importButton.classList.toggle(
+        'hidden',
+        !isLoggedIn || !localStorage.getItem(LEGACY_VOTES_KEY)
+      );
+      sessionStatus.textContent = isLoggedIn
+        ? `Inloggad: ${session.user?.email || 'Supabase-användare'}`
+        : '';
+    }
+
+    async function adminLogin() {
+      const emailInput = document.getElementById('admin-email-input');
+      const passwordInput = document.getElementById('admin-password-input');
+      try {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_PUBLIC_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            email: emailInput.value.trim(),
+            password: passwordInput.value
+          })
+        });
+        if (!res.ok) {
+          const detail = await res.text();
+          throw new Error(`Inloggningen misslyckades (${res.status}): ${detail}`);
+        }
+        const session = await res.json();
+        saveAdminSession({
+          ...session,
+          expires_at: Date.now() + session.expires_in * 1000
+        });
+        passwordInput.value = '';
+        showAdminToast('Inloggad. Adminbehörighet verifieras av databasen.');
+        await fetchVotesFromCloud();
+      } catch (err) {
+        console.warn('Supabase-inloggningen misslyckades:', err);
+        showAdminToast(err.message || 'Kunde inte logga in.', 'warning');
+      }
+    }
+
+    function adminLogout() {
+      localStorage.removeItem(ADMIN_SESSION_KEY);
+      updateAdminAuthUi(null);
+      showAdminToast('Du har loggat ut.');
+    }
+
+    async function importLegacyVotes() {
+      if (!loadAdminSession()) {
+        showAdminToast('Logga in som admin innan du importerar röster.', 'warning');
+        return;
+      }
+      if (!cloudDataLoaded) {
+        showAdminToast('Vänta tills rösterna från Supabase har lästs in.', 'warning');
+        return;
+      }
+
+      let legacyVotes;
+      try {
+        legacyVotes = JSON.parse(localStorage.getItem(LEGACY_VOTES_KEY) || '[]');
+      } catch (err) {
+        console.warn('Kunde inte läsa lokala röster för import:', err);
+        showAdminToast('De gamla lokala rösterna kunde inte läsas.', 'warning');
+        return;
+      }
+      if (!Array.isArray(legacyVotes)) {
+        showAdminToast('Det finns inga giltiga lokala röster att importera.', 'warning');
+        return;
+      }
+
+      const knownVoterIds = new Set(state.votes.map((vote) => vote.voterId));
+      const votesToImport = legacyVotes.filter(
+        (vote) => vote?.voterId && !knownVoterIds.has(vote.voterId)
+      );
+      if (votesToImport.length === 0) {
+        localStorage.removeItem(LEGACY_VOTES_KEY);
+        updateAdminAuthUi();
+        showAdminToast('Alla lokala röster finns redan i Supabase.');
+        return;
+      }
+      if (!window.confirm(`Importera ${votesToImport.length} äldre lokala röster till Supabase?`)) {
+        return;
+      }
+
+      for (const vote of votesToImport) {
+        if (!(await pushVoteToCloud(vote))) {
+          showAdminToast('Importen avbröts. Lokala röster finns kvar för ett nytt försök.', 'warning');
+          return;
+        }
+      }
+      localStorage.removeItem(LEGACY_VOTES_KEY);
+      updateAdminAuthUi();
+      await fetchVotesFromCloud();
+      showAdminToast(`Importerade ${votesToImport.length} lokala röster till Supabase.`);
+    }
+
+    async function resetVotes() {
+      if (!loadAdminSession()) {
+        showAdminToast('Logga in som admin innan du nollställer rösterna.', 'warning');
+        return;
+      }
+      if (!window.confirm('Vill du nollställa alla röster?')) {
+        return;
+      }
+
+      state.votes = [];
+      state.myRatings = {};
+      state.hasSubmitted = false;
+      state.winnerRevealed = false;
+      state.pendingCloudMessages = state.pendingCloudMessages.filter(
+        (message) => message.type === 'SETTINGS'
+      );
+      state.pendingCloudMessages.push({ type: 'RESET', ts: Date.now() });
+      saveLocalState();
+      const synced = await flushPendingCloudMessages();
+      if (synced) {
+        localStorage.removeItem(LEGACY_VOTES_KEY);
+        updateAdminAuthUi();
+        await fetchVotesFromCloud();
+      }
+      showAdminToast(
+        synced
+          ? 'Alla röster är nollställda inför en ny omgång!'
+          : 'Nollställningen är sparad lokalt och väntar på synk.',
+        synced ? 'success' : 'warning'
+      );
+      renderAll();
+    }
+
+    async function saveAdminSettings() {
+      if (!loadAdminSession()) {
+        showAdminToast('Logga in som admin innan du sparar inställningar.', 'warning');
+        return;
+      }
+      const titleInput = document.getElementById('admin-title-input').value.trim();
+      const subInput = document.getElementById('admin-subtitle-input').value.trim();
+
+      if (titleInput) state.title = titleInput;
+      if (subInput) state.subtitle = subInput;
+
+      state.pendingCloudMessages = state.pendingCloudMessages.filter(
+        (message) => message.type !== 'SETTINGS'
+      );
+      state.pendingCloudMessages.push({
+        type: 'SETTINGS',
+        title: state.title,
+        subtitle: state.subtitle,
+        ts: Date.now()
+      });
+      saveLocalState();
+      const synced = await flushPendingCloudMessages();
+      if (synced) await fetchVotesFromCloud();
+      showAdminToast(
+        synced
+          ? 'Inställningarna har sparats i Supabase.'
+          : 'Inställningarna är sparade lokalt och väntar på synk.',
+        synced ? 'success' : 'warning'
+      );
+      renderAll();
+    }
+
+    function showAdminToast(msg, status = 'success') {
+      const el = document.getElementById('admin-toast');
+      if (!el) return;
+      const isWarning = status === 'warning';
+      el.textContent = `${isWarning ? '⚠️' : '✅'} ${msg}`;
+      el.classList.toggle('bg-emerald-800', !isWarning);
+      el.classList.toggle('bg-amber-700', isWarning);
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 4000);
+    }
+
+    function exportResultsCsv() {
+      const ranked = computeLeaderboard();
+      const rows = [['Placering', 'Smak', 'Totalpoäng', 'Snittbetyg', 'Antal röster']];
+      ranked.forEach((item) => {
+        rows.push([
+          item.rank,
+          `"${item.name}"`,
+          item.totalPoints,
+          item.average.toFixed(2).replace('.', ','),
+          item.voteCount
+        ]);
+      });
+      const csvContent = 'data:text/csv;charset=utf-8,' + rows.map((r) => r.join(';')).join('\n');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', 'skumtomtetest_resultat.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // =========================================================================
+    // 6. RENDERING FUNCTIONS
+    // =========================================================================
+    function computeLeaderboard() {
+      const sorted = FLAVORS.map((flavor) => {
+        let totalPoints = 0;
+        let voteCount = 0;
+        state.votes.forEach((v) => {
+          const val = Number(v.ratings?.[flavor.id]);
+          if (val >= 1 && val <= 5) {
+            totalPoints += val;
+            voteCount += 1;
+          }
+        });
+        return {
+          ...flavor,
+          totalPoints,
+          voteCount,
+          average: voteCount > 0 ? totalPoints / voteCount : 0
+        };
+      }).sort((a, b) =>
+        b.totalPoints - a.totalPoints ||
+        b.totalPoints * a.voteCount - a.totalPoints * b.voteCount ||
+        a.order - b.order
+      );
+
+      let rank = 0;
+      return sorted.map((item, index) => {
+        if (index === 0 || !haveSameStanding(item, sorted[index - 1])) rank = index + 1;
+        return { ...item, rank };
+      });
+    }
+
+    function haveSameStanding(left, right) {
+      return left.totalPoints === right.totalPoints &&
+        left.totalPoints * right.voteCount === right.totalPoints * left.voteCount;
+    }
+
+    function renderVotingCards() {
+      const grid = document.getElementById('flavors-grid');
+      if (!grid) return;
+
+      const scoreLabels = {
+        0: 'Tryck för att ge poäng',
+        1: '1 p – Inte min grej',
+        2: '2 p – Helt okej',
+        3: '3 p – God',
+        4: '4 p – Riktigt god!',
+        5: '5 p – Magisk!'
+      };
+
+      grid.innerHTML = FLAVORS.map((flavor) => {
+        const selected = state.myRatings[flavor.id] || 0;
+        const buttonsHtml = [1, 2, 3, 4, 5]
+          .map((score) => {
+            const active = score <= selected;
+            return `
+              <button
+                type="button"
+                onclick="selectRating('${flavor.id}', ${score})"
+                class="santa-btn flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl border ${
+                  active
+                    ? 'bg-rose-50 border-[#E11D48] shadow-xs'
+                    : 'bg-[#FFF6F7] border-rose-900/10 hover:border-rose-900/30'
+                }"
+              >
+                ${getSkumtomteRatingIconHtml(active)}
+                <span class="text-xs font-extrabold mt-1 ${
+                  active ? 'text-[#9F1239]' : 'text-stone-400'
+                }">${score}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="bg-white rounded-3xl overflow-hidden shadow-sm border-2 transition-all flex flex-col ${
+            selected > 0 ? 'border-[#E11D48] shadow-md' : 'border-rose-900/10'
+          }">
+            <div class="relative h-48 sm:h-52 w-full bg-white overflow-hidden border-b border-rose-900/10 p-2">
+              ${renderFlavorVisual(flavor)}
+              ${
+                selected > 0
+                  ? `<div class="absolute top-3 right-3 bg-[#E11D48] text-white font-extrabold text-xs px-3 py-1.5 rounded-full shadow">${selected} / 5 p</div>`
+                  : ''
+              }
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="font-extrabold text-lg text-[#2B1218] leading-snug">${flavor.name}</h3>
+                <p class="text-xs text-[#6B3B47] mt-0.5">${flavor.subtitle}</p>
+              </div>
+              <div class="pt-2 border-t border-rose-900/10">
+                <div class="flex items-center justify-between text-xs font-bold text-[#881337] mb-2">
+                  <span>Hur god var den?</span>
+                  <span class="text-[#E11D48]">${scoreLabels[selected]}</span>
+                </div>
+                <div class="grid grid-cols-5 gap-1.5">${buttonsHtml}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const ratedCount = FLAVORS.filter((f) => state.myRatings[f.id] >= 1).length;
+      document.getElementById('rated-progress').textContent = `${ratedCount} av ${FLAVORS.length}`;
+    }
+
+    function renderResults() {
+      const ranked = computeLeaderboard();
+      const topPoints = Math.max(1, ...ranked.map((r) => r.totalPoints));
+
+      const hideBtn = document.getElementById('toggle-hide-btn');
+      const hiddenBox = document.getElementById('results-hidden-box');
+      const listEl = document.getElementById('leaderboard-list');
+      const winnerEl = document.getElementById('winner-banner');
+
+      document.getElementById('hidden-vote-count').textContent = state.votes.length;
+
+      if (state.hideResults) {
+        hideBtn.textContent = '📊 Visa staplar nu';
+        hiddenBox.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        winnerEl.classList.add('hidden');
+        return;
+      }
+
+      hideBtn.textContent = '🙈 Dölj resultat (Spänningsläge)';
+      hiddenBox.classList.add('hidden');
+      listEl.classList.remove('hidden');
+
+      const winners = ranked.filter((item) => item.rank === 1 && item.totalPoints > 0);
+      if (state.winnerRevealed && winners.length) {
+        const w = winners[0];
+        winnerEl.classList.remove('hidden');
+        winnerEl.innerHTML = `
+          <div class="flex flex-col sm:flex-row items-center gap-6">
+            <div class="w-40 h-28 rounded-2xl overflow-hidden bg-white shadow-lg border-4 border-amber-200 shrink-0 p-1">
+              ${renderFlavorVisual(w)}
+            </div>
+            <div class="text-center sm:text-left space-y-2">
+              <div class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full">
+                🏆 ${winners.length > 1 ? 'Delad seger!' : 'Skumtomtevinnaren!'}
+              </div>
+              <h3 class="text-2xl sm:text-4xl font-extrabold tracking-tight">${winners.map((item) => item.name).join(' & ')}</h3>
+              <p class="text-rose-100 text-sm sm:text-base font-medium">
+                Vann med totalt <strong class="text-white text-xl">${w.totalPoints} poäng</strong>
+                (snittbetyg <strong>${w.average.toFixed(2)} / 5</strong> från ${w.voteCount} röster)
+              </p>
+            </div>
+          </div>
+        `;
+      } else {
+        winnerEl.classList.add('hidden');
+      }
+
+      listEl.innerHTML = ranked
+        .map((item) => {
+          const rank = item.rank;
+          const pct = item.totalPoints > 0 ? Math.max(8, Math.round((item.totalPoints / topPoints) * 100)) : 0;
+          const badgeClass =
+            rank === 1 && item.totalPoints > 0
+              ? 'bg-amber-400 text-amber-950 shadow'
+              : rank === 2 && item.totalPoints > 0
+              ? 'bg-stone-200 text-stone-800'
+              : rank === 3 && item.totalPoints > 0
+              ? 'bg-rose-200 text-rose-950'
+              : 'bg-[#FFF6F7] text-[#881337]';
+
+          return `
+            <div class="bg-white rounded-2xl p-4 shadow-sm border-2 ${
+              rank === 1 && item.totalPoints > 0 ? 'border-amber-400 bg-rose-50/40' : 'border-rose-900/10'
+            }">
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-extrabold text-lg shrink-0 ${badgeClass}">
+                  ${rank}
+                </div>
+                <div class="w-24 h-16 rounded-xl overflow-hidden bg-white shrink-0 border border-rose-900/15 p-1">
+                  ${renderFlavorVisual(item)}
+                </div>
+                <div class="flex-1 min-w-0 space-y-2">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <div>
+                      <h4 class="font-extrabold text-base sm:text-lg text-[#2B1218] truncate">${item.name}</h4>
+                      <p class="text-xs text-[#6B3B47]">${item.voteCount} betyg • Snitt: <strong>${item.average.toFixed(1)}</strong> / 5</p>
+                    </div>
+                    <div class="text-right">
+                      <span class="text-2xl sm:text-3xl font-black text-[#BE123C]">${item.totalPoints}</span>
+                      <span class="text-xs font-bold text-[#881337] ml-1">poäng</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-4 bg-[#FFE4E6] rounded-full overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-700 ${
+                      rank === 1 ? 'bg-gradient-to-r from-[#F43F5E] to-[#9F1239]' : 'bg-[#881337]'
+                    }" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderAdminPreview() {
+      const el = document.getElementById('admin-flavors-preview');
+      if (!el) return;
+      el.innerHTML = FLAVORS.map(
+        (f) => `
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-[#FFF6F7] border border-rose-900/15">
+            <div class="w-16 h-12 rounded-lg bg-white overflow-hidden shrink-0 border border-rose-900/10">
+              ${renderFlavorVisual(f)}
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-[#2B1218] truncate">${f.name}</div>
+              <div class="text-[11px] text-[#6B3B47] truncate">Filnamn: <code>${f.imageFile}</code></div>
+            </div>
+          </div>
+        `
+      ).join('');
+    }
+
+    function renderAll() {
+      document.getElementById('header-title').textContent = state.title;
+      document.getElementById('header-subtitle').textContent = state.subtitle;
+      document.getElementById('vote-count-label').textContent = state.votes.length;
+      document.getElementById('nav-badge-count').textContent = state.votes.length;
+
+      renderVotingCards();
+      renderResults();
+      renderAdminPreview();
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE ON PAGE LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocalState();
+      updateAdminAuthUi();
+      document.getElementById('admin-title-input').value = state.title;
+      document.getElementById('admin-subtitle-input').value = state.subtitle;
+
+      if (state.hasSubmitted) {
+        document.getElementById('vote-success-banner').classList.remove('hidden');
+        document.getElementById('submit-vote-btn').textContent = '🎅 Uppdatera mina poäng';
+      }
+
+      renderAll();
+      fetchVotesFromCloud();
+      setInterval(fetchVotesFromCloud, 5000);
+    });
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff8f4" />
+  <title>SPV:s julavslutning 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #35151f;
+      --muted: #79515c;
+      --berry: #881337;
+      --ginger: #9e4f19;
+      --line: rgba(91, 39, 43, .12);
+      --shadow: 0 14px 36px rgba(83, 24, 43, .09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 2rem 1.25rem;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(ellipse at 9% 8%, rgba(251, 207, 220, .48), transparent 28rem),
+        radial-gradient(ellipse at 93% 90%, rgba(251, 226, 189, .55), transparent 30rem),
+        #fff8f8;
+    }
+
+    .page {
+      width: min(100%, 980px);
+      text-align: center;
+    }
+
+    .intro { margin: 0 auto 2.6rem; }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: .45rem 1rem;
+      border-radius: 999px;
+      background: #fce8ec;
+      color: var(--berry);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: clamp(2.4rem, 7vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -.045em;
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      max-width: 550px;
+      margin: 1rem auto 0;
+      color: var(--muted);
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+      line-height: 1.6;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      text-align: left;
+    }
+
+    .choice {
+      display: flex;
+      min-height: 100%;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .86);
+      box-shadow: var(--shadow);
+      color: inherit;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .choice:hover {
+      transform: translateY(-4px);
+      border-color: rgba(136, 19, 55, .25);
+      box-shadow: 0 20px 44px rgba(83, 24, 43, .14);
+    }
+
+    .choice:focus-visible {
+      outline: 3px solid rgba(136, 19, 55, .45);
+      outline-offset: 4px;
+    }
+
+    .art {
+      display: grid;
+      min-height: 215px;
+      place-items: center;
+      padding: 1.25rem;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .98), rgba(255, 244, 241, .7) 68%),
+        #fff4f1;
+    }
+
+    .choice-cookie .art {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .98), rgba(255, 248, 237, .7) 68%),
+        #fff8ed;
+    }
+
+    .art img {
+      display: block;
+      width: min(72%, 230px);
+      height: 170px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 12px rgba(78, 42, 14, .12));
+      transition: transform .2s ease;
+    }
+
+    .choice:hover .art img { transform: scale(1.04) rotate(-2deg); }
+
+    .choice-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.35rem 1.5rem 1.5rem;
+    }
+
+    .choice h2 {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      letter-spacing: -.025em;
+    }
+
+    .choice p {
+      margin: .55rem 0 1.3rem;
+      color: var(--muted);
+      font-size: .96rem;
+      line-height: 1.55;
+    }
+
+    .action {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      margin-top: auto;
+      padding: .72rem 1rem;
+      border-radius: 12px;
+      background: var(--berry);
+      color: #fff;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .choice-cookie .action { background: linear-gradient(110deg, #b8621b, #9e1c24); }
+    .action span { font-size: 1.1rem; transition: transform .2s ease; }
+    .choice:hover .action span { transform: translateX(3px); }
+
+    footer {
+      margin-top: 2rem;
+      color: #896d71;
+      font-family: 'Nunito', sans-serif;
+      font-size: .88rem;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 2.5rem 1rem; }
+      .intro { margin-bottom: 1.8rem; }
+      .choices { grid-template-columns: 1fr; gap: 1rem; }
+      .art { min-height: 175px; }
+      .art img { height: 140px; }
+      .choice-content { padding: 1.15rem 1.25rem 1.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <span class="badge">SPV:s julavslutning 2026</span>
+      <h1>Dags att provsmaka!</h1>
+      <p class="subtitle">Välj årets stora smaktest och hjälp oss att hitta julens favorit.</p>
+    </header>
+
+    <nav class="choices" aria-label="Välj smaktest">
+      <a class="choice choice-cookie" href="pepparkaka.html">
+        <div class="art">
+          <img src="images/original.png" alt="Annas originalpepparkaka" />
+        </div>
+        <div class="choice-content">
+          <h2>Pepparkakstestet</h2>
+          <p>Smaka på årets pepparkakor och rösta fram favoriten.</p>
+          <span class="action">Gå till testet <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <a class="choice choice-santa" href="skumtomte.html">
+        <div class="art">
+          <img src="images/skum-original.png" alt="Klassisk skumtomte" />
+        </div>
+        <div class="choice-content">
+          <h2>Skumtomtetestet</h2>
+          <p>Prova årets skumtomtesmaker och utse den godaste.</p>
+          <span class="action">Gå till testet <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </nav>
+
+    <footer>God jul och lycka till med provsmakningen!</footer>
+  </main>
+</body>
+</html>
